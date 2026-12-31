@@ -1,4 +1,4 @@
-# Day Assistant (v1.0)
+# Day Assistant (v1.0.1)
 Free, private assistant for one Android phone. Reads Gmail (read only), new WhatsApp notifications and the phone calendar, finds work, plans the day, reminds.
 
     Gmail (IMAP) + WhatsApp notifications + open WhatsApp chat -> free AI on the phone -> fixed safety rules
@@ -13,7 +13,7 @@ Free, private assistant for one Android phone. Reads Gmail (read only), new What
 | # | Item | Status |
 |---|---|---|
 | 1 | Free AI tested on 67 invented messages and 22 invented chats | Done (Verified) |
-| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 72 automated tests) |
+| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 74 automated tests) |
 | 3 | On the real phone | Gmail login, mail reading and sorting confirmed by screenshot (v0.9). Speed, calendar, reminders, voice: Needs Verification |
 | 4 | Checked against about 50 real mails | In Progress: adverts and wrong dates found and fixed in v0.9.1 and v0.9.2, not yet confirmed |
 | 5 | WhatsApp notifications and open-chat reading | Working on the real phone. Android turns chat reading off after an app update |
@@ -25,9 +25,17 @@ Free, private assistant for one Android phone. Reads Gmail (read only), new What
 | 11 | Plan for today, tomorrow and the week; learns how long tasks take per space after 3 answers | Built (v0.9); Needs Verification on the phone |
 | 12 | Clients, invoices, content calendar | Built (v0.9); Needs Verification on the phone |
 | 12b | Locked backup, restore, undo, daily copy | Built (v1.0), automated tests pass; Needs Verification on the phone |
+| 12e | Undo for No, Yes and Done; Recently closed list; select several tasks or questions | Built (v1.0.1), automated tests pass; Needs Verification on the phone |
 | 12c | Regular jobs, hand-over to other AI apps | Pending |
 | 12d | Other devices: view (v1.1), then add and finish tasks (v1.2) | Pending: user must agree to a locked online copy |
 | 13 | Rule 11 tracking: Google Sheet and Google Doc | Done (kept privately, not in this repository) |
+
+## Undo and selecting
+```text
+Tap No / Yes / Done -> Undo bar stays until you act -> missed it? Tasks > Recently closed (30 days) > Bring back
+Select, or press and hold -> tick several -> Mark done | Not needed | Move -> one Undo for all
+```
+Bringing back a question also takes back its "No". Undoing a "Yes" also takes back the trust in that sender.
 
 ## Plan, money and content
 ```text

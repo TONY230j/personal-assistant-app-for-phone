@@ -227,4 +227,29 @@ class AppTest {
             assertEquals(Space.FREELANCE, Memory.space("Acme Villa", listOf(Fact(1, "Acme is my own business", now))))
             db.save(Incoming("m1", "Tool", "t@t.io", "s", "b", now, true), Decision(Verdict.ASK, Space.FREELANCE, "Try", null, null, false, "")); val t = db.tasks().first { it.title == "Try" }; db.no(t); assertEquals(1, db.refused("t@t.io")); db.no(t); assertEquals(2, db.refused("t@t.io")); db.confirm(t); assertEquals(0, db.refused("t@t.io")) }
     }
+
+    @Test fun wrongTapsComeBackAsTheyWere() {
+        val c = ApplicationProvider.getApplicationContext<android.content.Context>(); c.deleteDatabase("assistant.db"); val t0 = LocalDateTime.now()
+        Store(c).use { db -> fun ask(id: String, why: String) = db.save(Incoming(id, "Tool", "t@t.io", "Sale 50% off", "Buy now, offer ends tonight", now, true), Decision(Verdict.ASK, Space.FREELANCE, "Q$id", null, null, false, why))
+            ask("m1", "x")
+            fun q(n: String) = db.tasks().first { it.title == n }
+            db.no(q("Qm1")); assertEquals(1, db.refused("t@t.io")); val x = db.closed(t0).single(); assertEquals(How.NO, x.how); db.undone(x.id); assertTrue(q("Qm1").ask); assertEquals(0, db.refused("t@t.io")); assertTrue(db.closed(t0).isEmpty())
+            db.undone(x.id); assertEquals("bringing back twice changes nothing", 0, db.refused("t@t.io")); assertEquals("not closed again by the app", 0, db.recheck())
+            db.no(q("Qm1")); db.undone(x.id); db.confirm(q("Qm1")); assertTrue(db.learned("t@t.io").second); assertFalse(q("Qm1").ask); db.unconfirm(q("Qm1")); assertTrue(q("Qm1").ask); assertFalse("a wrong Yes does not leave trust", db.learned("t@t.io").second)
+            db.addTask("Logo", Space.JOB, null, null, false, null, false, ""); val l = q("Logo"); db.done(l.id); db.took(l.id, 60); db.undone(l.id); assertTrue("a wrong Done does not teach the planner", db.times().isEmpty()); db.place(l.id, Space.PERSONAL); assertEquals(Space.PERSONAL, q("Logo").space)
+            db.done(l.id, How.DROPPED, t0.minusDays(31)); assertTrue(db.closed(t0).isEmpty()); db.addTask("Before update", Space.JOB, null, null, false, null, false, ""); db.writableDatabase.execSQL("UPDATE task SET done=1 WHERE title='Before update'"); assertEquals("Before update", db.closed(t0).single().title) }
+    }
+    @Test fun selectAndUndo() {
+        fun t(id: Long, n: String, ask: Boolean = false, sp: Space = Space.JOB) = Task(id, n, sp, null, null, false, null, false, ask, if (ask) "From a group chat." else "")
+        val s = androidx.compose.runtime.mutableStateOf(Screen(listOf(t(1, "Alpha"), t(2, "Beta"), t(3, "Gamma", sp = Space.PERSONAL), t(4, "Q one", true), t(5, "Q two", true)), closed = listOf(t(9, "Old one").copy(done = true, closed = now, how = How.NO)))); val log = mutableListOf<String>()
+        val act = object : Actions { override fun done(t: Task) { log += "done${t.id}" }; override fun no(t: Task) { log += "no${t.id}" }; override fun yes(t: Task) { log += "yes${t.id}" }; override fun undone(t: Task) { log += "back${t.id}" }; override fun unyes(t: Task) { log += "unyes${t.id}" }; override fun drop(t: Task) { log += "drop${t.id}" }; override fun place(t: Task, s: Space) { log += "$s${t.id}" } }
+        fun took(vararg x: String) { assertEquals(x.toList(), log); log.clear() }
+        rule.setContent { App(s.value, "", now, act) {} }; fun tap(n: String) = rule.onNodeWithText(n).performClick()
+        rule.onAllNodesWithText("No")[0].performClick(); took("no4"); rule.onNodeWithText("You said No: Q one").assertExists(); tap("Undo"); took("back4"); rule.onNodeWithText("Undo").assertDoesNotExist()
+        rule.onAllNodesWithText("Yes")[1].performClick(); took("yes5"); tap("Undo"); took("unyes5"); tap("Select"); shot("pickask"); rule.onNodeWithText("No to 0").assertIsNotEnabled(); tap("Select all"); tap("No to 2"); took("no4", "no5"); tap("Undo"); took("back4", "back5")
+        rule.onNodeWithText("Tasks").performClick(); rule.onNodeWithText("Beta").performTouchInput { longClick() }; rule.onNodeWithText("1 selected").assertExists(); tap("Gamma"); rule.onNodeWithText("2 selected").assertExists(); shot("pick"); tap("Mark done"); took("done2", "done3"); tap("Undo"); took("back2", "back3")
+        tap("Select"); tap("Alpha"); tap("Not needed"); took("drop1"); shot("undo"); tap("OK"); tap("Select"); tap("Select all"); tap("Move"); tap("To Freelancing"); took("FREELANCE1", "FREELANCE2", "FREELANCE3"); tap("Undo"); took("JOB1", "JOB2", "PERSONAL3")
+        tap("Select"); tap("Select all"); s.value = s.value.copy(tasks = s.value.tasks.filter { it.id != 1L }); rule.onNodeWithText("2 selected").assertExists(); tap("Cancel")
+        tap("Recently closed (1)"); rule.onNodeWithText("You said No", substring = true).assertExists(); shot("closed"); tap("Bring back"); took("back9")
+    }
 }

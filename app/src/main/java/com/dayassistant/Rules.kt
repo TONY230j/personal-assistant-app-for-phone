@@ -202,7 +202,10 @@ object Dates {
 data class Task(
     val id: Long, val title: String, val space: Space, val due: LocalDateTime?, val dueWords: String?,
     val urgent: Boolean, val mailId: String?, val done: Boolean = false, val ask: Boolean = false, val why: String = "",
+    val closed: LocalDateTime? = null, val how: String? = null,
 )
+/** How a task was closed. */
+object How { const val DONE = "DONE"; const val NO = "NO"; const val DROPPED = "DROPPED"; const val AUTO = "AUTO"; const val IGNORED = "IGNORED"; const val BACK = "You brought this back." }
 data class Busy(val title: String, val start: LocalDateTime, val end: LocalDateTime, val allDay: Boolean = false)
 data class Slot(val start: LocalDateTime, val end: LocalDateTime, val task: Task)
 

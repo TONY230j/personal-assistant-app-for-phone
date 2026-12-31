@@ -24,7 +24,7 @@ data class SavedMail(val id: String, val sender: String, val address: String, va
 
 /** Everything stays in this private database on the phone. */
 class Store(context: Context) : SQLiteOpenHelper(context, "assistant.db", null, VERSION) {
-    companion object { const val VERSION = 7; private val TABLES = listOf("mail", "task", "sender", "pending", "fact", "talk", "client", "invoice", "post") }
+    companion object { const val VERSION = 8; private val TABLES = listOf("mail", "task", "sender", "pending", "fact", "talk", "client", "invoice", "post") }
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE mail(id TEXT PRIMARY KEY, sender TEXT, address TEXT, subject TEXT, body TEXT, received TEXT, space TEXT, verdict TEXT, why TEXT, cut INT)")
@@ -41,6 +41,7 @@ class Store(context: Context) : SQLiteOpenHelper(context, "assistant.db", null, 
         }
         if (old < 5) { add(db, "mail", "summary"); add(db, "fact", "space"); add(db, "talk", "space") }
         if (old < 7) add(db, "sender", "nos")
+        if (old < 8) { add(db, "task", "closed"); add(db, "task", "how"); add(db, "task", "was") }
         if (old < 6) {
             add(db, "task", "took")
             db.execSQL("CREATE TABLE IF NOT EXISTS client(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE COLLATE NOCASE)")
@@ -171,27 +172,42 @@ class Store(context: Context) : SQLiteOpenHelper(context, "assistant.db", null, 
         })
     }
 
-    fun tasks(): List<Task> = rows("SELECT * FROM task WHERE done=0 ORDER BY id DESC") {
-        Task(long("id"), str("title")!!, Space.valueOf(str("space")!!), str("due")?.let(LocalDateTime::parse), str("words"),
-            long("urgent") == 1L, str("mail"), long("done") == 1L, long("ask") == 1L, str("why") ?: "")
-    }
+    fun tasks(): List<Task> = rows("SELECT * FROM task WHERE done=0 ORDER BY id DESC") { taskRow() }
+    /** Closed in the last 30 days. Tasks closed before version 1.0.1 have no time, so the newest of them are shown last. */
+    fun closed(now: LocalDateTime): List<Task> = rows("SELECT * FROM task WHERE done=1 AND (closed IS NULL OR closed>=?) ORDER BY closed IS NULL, closed DESC, id DESC LIMIT 100", now.minusDays(30).toString()) { taskRow() }
+    private fun Cursor.taskRow() = Task(long("id"), str("title")!!, Space.valueOf(str("space")!!), str("due")?.let(LocalDateTime::parse), str("words"),
+        long("urgent") == 1L, str("mail"), long("done") == 1L, long("ask") == 1L, str("why") ?: "", str("closed")?.let(LocalDateTime::parse), str("how"))
     fun mails(): List<SavedMail> = rows("SELECT * FROM mail ORDER BY received DESC LIMIT 300") { mailRow() }
     fun mail(id: String): SavedMail? = rows("SELECT * FROM mail WHERE id=?", id) { mailRow() }.firstOrNull()
     private fun Cursor.mailRow() = SavedMail(str("id")!!, str("sender")!!, str("address")!!, str("subject")!!, str("body")!!,
         LocalDateTime.parse(str("received")), Space.valueOf(str("space")!!), Verdict.valueOf(str("verdict")!!), str("why")!!, long("cut") == 1L, str("summary").orEmpty())
 
-    fun done(id: Long) = set(id, "done", 1)
-    fun undone(id: Long) = set(id, "done", 0)
+    fun done(id: Long, how: String = How.DONE, now: LocalDateTime = LocalDateTime.now()) { writableDatabase.update("task", ContentValues().apply { put("done", 1); put("closed", now.toString()); put("how", how) }, "id=? AND done=0", arrayOf("$id")) }
+    /** Opens a closed task again, as it was: a question comes back as a question, and its "No" is not counted. */
+    fun undone(id: Long) {
+        val t = rows("SELECT * FROM task WHERE id=? AND done=1", "$id") { taskRow() }.firstOrNull() ?: return
+        writableDatabase.update("task", ContentValues().apply { put("done", 0); putNull("closed"); putNull("how"); putNull("took"); if (t.ask) put("why", How.BACK) }, "id=?", arrayOf("$id"))
+        if (t.ask && (t.how == null || t.how == How.NO)) t.mailId?.let { mail(it) }?.let { writableDatabase.execSQL("UPDATE sender SET nos=MAX(0,COALESCE(nos,0)-1) WHERE address=?", arrayOf(it.address)) }
+    }
+    fun place(id: Long, space: Space) { writableDatabase.update("task", ContentValues().apply { put("space", space.name) }, "id=?", arrayOf("$id")) }
     private fun set(id: Long, col: String, v: Int) { writableDatabase.update("task", ContentValues().apply { put(col, v) }, "id=?", arrayOf("$id")) }
 
     /** Yes on an "Ask you" item: keep it, and trust this sender next time. */
     fun confirm(t: Task) {
         set(t.id, "ask", 0)
+        t.mailId?.let { mail(it) }?.let { m -> val was = rows("SELECT trusted, nos FROM sender WHERE address=?", m.address) { "${long("trusted")},${long("nos")}" }.firstOrNull() ?: "0,0"
+            writableDatabase.update("task", ContentValues().apply { put("was", was) }, "id=?", arrayOf("${t.id}")) }
         t.mailId?.let { mail(it) }?.let { learn(it.address, null, true); writableDatabase.execSQL("UPDATE sender SET nos=0 WHERE address=?", arrayOf(it.address)) }
     }
 
+    /** Takes back a "Yes": it is a question again, and the sender is trusted only if they were before. */
+    fun unconfirm(t: Task) {
+        val was = rows("SELECT was FROM task WHERE id=?", "${t.id}") { str("was") }.firstOrNull()?.split(","); set(t.id, "ask", 1)
+        if (was != null) t.mailId?.let { mail(it) }?.let { writableDatabase.execSQL("UPDATE sender SET trusted=?, nos=? WHERE address=?", arrayOf<Any>(was[0].toInt(), was[1].toInt(), it.address)) }
+    }
+
     /** "No" on a question. Two of these and an automatic sender is not asked about again, except for bills. */
-    fun no(t: Task) { done(t.id); t.mailId?.let { mail(it) }?.takeIf { !it.whatsApp }?.let { m -> writableDatabase.execSQL("INSERT OR IGNORE INTO sender(address) VALUES(?)", arrayOf(m.address)); writableDatabase.execSQL("UPDATE sender SET nos=COALESCE(nos,0)+1 WHERE address=?", arrayOf(m.address)) } }
+    fun no(t: Task) { done(t.id, How.NO); t.mailId?.let { mail(it) }?.takeIf { !it.whatsApp }?.let { m -> writableDatabase.execSQL("INSERT OR IGNORE INTO sender(address) VALUES(?)", arrayOf(m.address)); writableDatabase.execSQL("UPDATE sender SET nos=COALESCE(nos,0)+1 WHERE address=?", arrayOf(m.address)) } }
     fun refused(address: String): Int = rows("SELECT nos FROM sender WHERE address=?", address) { long("nos").toInt() }.firstOrNull() ?: 0
 
     /** After "Acme is my job": moves every saved Acme chat at once. Senders you moved yourself are left alone. */
@@ -214,10 +230,10 @@ class Store(context: Context) : SQLiteOpenHelper(context, "assistant.db", null, 
             writableDatabase.update("task", ContentValues().apply { put("due", d.toString()); put("urgent", if (Rules.urgent(m.subject + "\n" + m.body, d, m.received)) 1 else 0) }, "id=?", arrayOf("${t.id}")); n++
         }
         for (t in tasks().filter { it.ask }) {
-            val m = t.mailId?.let { mail(it) } ?: continue; if (m.whatsApp) continue
+            val m = t.mailId?.let { mail(it) } ?: continue; if (m.whatsApp || t.why == How.BACK) continue
             val text = m.subject + "\n" + m.body; val auto = t.why.startsWith("Sent automatically") || t.why.startsWith("Looks unimportant") || t.why.startsWith("No clear task")
             val why = if (Rules.alert(text)) Rules.ALERT else if (auto && Rules.advert(text)) Rules.ADVERT else continue
-            set(t.id, "done", 1); n++
+            done(t.id, How.AUTO); n++
             writableDatabase.update("mail", ContentValues().apply { put("verdict", Verdict.INFO.name); put("why", why); if (learned(m.address).first == null) put("space", (if (why == Rules.ALERT) Space.PERSONAL else Space.IGNORE).name) }, "id=?", arrayOf(m.id))
         }
         return n
@@ -228,7 +244,7 @@ class Store(context: Context) : SQLiteOpenHelper(context, "assistant.db", null, 
         learn(m.address, space, null)
         val v = ContentValues().apply { put("space", space.name) }
         writableDatabase.update("mail", v, "address=?", arrayOf(m.address))
-        if (space == Space.IGNORE) writableDatabase.execSQL("UPDATE task SET done=1 WHERE mail IN (SELECT id FROM mail WHERE address=?)", arrayOf(m.address))
+        if (space == Space.IGNORE) writableDatabase.execSQL("UPDATE task SET done=1, closed=?, how=? WHERE done=0 AND mail IN (SELECT id FROM mail WHERE address=?)", arrayOf(LocalDateTime.now().toString(), How.IGNORED, m.address))
         else writableDatabase.update("task", v, "mail IN (SELECT id FROM mail WHERE address=?)", arrayOf(m.address))
     }
 

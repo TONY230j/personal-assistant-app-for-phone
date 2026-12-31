@@ -11,6 +11,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -42,12 +44,14 @@ private val Alert @Composable get() = MaterialTheme.colorScheme.error
 private val Card @Composable get() = MaterialTheme.colorScheme.surfaceContainer
 
 data class Screen(val tasks: List<Task> = emptyList(), val mails: List<SavedMail> = emptyList(), val busy: List<Busy> = emptyList(), val calendar: Boolean = false, val facts: List<Fact> = emptyList(), val talk: List<Said> = emptyList(),
-                  val ahead: List<List<Busy>> = emptyList(), val times: Map<Space, List<Int>> = emptyMap(), val clients: List<Client> = emptyList(), val invoices: List<Invoice> = emptyList(), val posts: List<Post> = emptyList(), val notice: String = "") {
-    fun only(sp: Space?) = if (sp == null) this else copy(tasks = tasks.filter { it.space == sp }, mails = mails.filter { it.space == sp }, facts = facts.filter { it.space == sp }, talk = talk.filter { it.space == sp },
+                  val ahead: List<List<Busy>> = emptyList(), val times: Map<Space, List<Int>> = emptyMap(), val clients: List<Client> = emptyList(), val invoices: List<Invoice> = emptyList(), val posts: List<Post> = emptyList(), val notice: String = "", val closed: List<Task> = emptyList()) {
+    fun only(sp: Space?) = if (sp == null) this else copy(tasks = tasks.filter { it.space == sp }, closed = closed.filter { it.space == sp }, mails = mails.filter { it.space == sp }, facts = facts.filter { it.space == sp }, talk = talk.filter { it.space == sp },
         clients = if (sp == Space.FREELANCE) clients else emptyList(), invoices = if (sp == Space.FREELANCE) invoices else emptyList(), posts = if (sp == Space.CONTENT) posts else emptyList())
 }
+/** What can be done with several ticked tasks at once. */
+enum class Many { DONE, DROP, MOVE, YES, NO }
 interface Actions { fun done(t: Task) {}; fun yes(t: Task) {}; fun move(m: SavedMail, s: Space) {}; fun add(title: String, s: Space) {}; fun update() {}; fun command(said: String) {}; fun listen() {}; fun stopListening() {}; fun forget(f: Fact) {}; fun pick(s: Space?) {}; fun moveFact(f: Fact, s: Space) {}
-    fun no(t: Task) { done(t) }; fun undone(t: Task) {}; fun took(t: Task, minutes: Int) {}; fun paid(i: Invoice, yes: Boolean) {}; fun dropInvoice(i: Invoice) {}; fun dropClient(x: Client) {}; fun stage(p: Post, s: Stage) {}; fun dropPost(p: Post) {}; fun share(text: String) {} }
+    fun no(t: Task) { done(t) }; fun unyes(t: Task) {}; fun drop(t: Task) {}; fun place(t: Task, s: Space) {}; fun many(kind: Many, l: List<Task>, s: Space? = null) {}; fun undone(t: Task) {}; fun took(t: Task, minutes: Int) {}; fun paid(i: Invoice, yes: Boolean) {}; fun dropInvoice(i: Invoice) {}; fun dropClient(x: Client) {}; fun stage(p: Post, s: Stage) {}; fun dropPost(p: Post) {}; fun share(text: String) {} }
 
 class MainActivity : ComponentActivity() {
     private val shared = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
@@ -60,7 +64,7 @@ class MainActivity : ComponentActivity() {
             val c = LocalContext.current; val scope = rememberCoroutineScope()
             val tick by Sync.changed.collectAsState(); val status by Sync.status.collectAsState()
             val s by produceState(Screen(), tick) {
-                value = withContext(Dispatchers.IO) { Store(c).use { Screen(it.tasks(), it.mails(), PhoneCalendar.day(c, LocalDate.now()), PhoneCalendar.allowed(c), it.facts(), it.talk(), (1L..6L).map { d -> PhoneCalendar.day(c, LocalDate.now().plusDays(d)) }, it.times(), it.clients(), it.invoices(), it.posts(), notice(c, it)) } }
+                value = withContext(Dispatchers.IO) { Store(c).use { Screen(it.tasks(), it.mails(), PhoneCalendar.day(c, LocalDate.now()), PhoneCalendar.allowed(c), it.facts(), it.talk(), (1L..6L).map { d -> PhoneCalendar.day(c, LocalDate.now().plusDays(d)) }, it.times(), it.clients(), it.invoices(), it.posts(), notice(c, it), it.closed(LocalDateTime.now())) } }
             }
             val look by Looks.now.collectAsState(); val dark = Looks.dark(look)
             LaunchedEffect(dark) { val t = android.graphics.Color.TRANSPARENT; val st = if (dark) androidx.activity.SystemBarStyle.dark(t) else androidx.activity.SystemBarStyle.light(t, t); enableEdgeToEdge(st, st) }
@@ -89,6 +93,9 @@ class MainActivity : ComponentActivity() {
                 override fun done(t: Task) = db { done(t.id) }
                 override fun no(t: Task) = db { no(t) }
                 override fun undone(t: Task) = db { undone(t.id) }
+                override fun unyes(t: Task) = db { unconfirm(t) }
+                override fun drop(t: Task) = db { done(t.id, How.DROPPED) }
+                override fun place(t: Task, s: Space) = db { place(t.id, s) }
                 override fun took(t: Task, minutes: Int) = db { took(t.id, minutes) }
                 override fun paid(i: Invoice, yes: Boolean) = db { paid(i.no, if (yes) LocalDate.now() else null) }
                 override fun dropInvoice(i: Invoice) = db { dropInvoice(i.no) }
@@ -126,13 +133,32 @@ class MainActivity : ComponentActivity() {
 fun App(all: Screen, status: String, now: LocalDateTime, act: Actions, start: Int = 0, look: Look = Look.LIGHT, hearing: String? = null, note: String = "", thinking: Boolean = false, space: Space? = null, setup: @Composable () -> Unit) = MaterialTheme(Looks.colors(look)) {
     var tab by remember { mutableIntStateOf(start) }; var open by remember { mutableStateOf<String?>(null) }
     var ended by remember { mutableStateOf<Task?>(null) }
-    val a = remember(act) { object : Actions by act { override fun done(t: Task) { act.done(t); if (!t.ask) ended = t } } }
+    var undo by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
+    val a = remember(act) { object : Actions by act {
+        private fun offer(text: String, f: () -> Unit) { ended = null; undo = text to f }
+        override fun done(t: Task) { act.done(t); undo = null; if (!t.ask) ended = t }
+        override fun no(t: Task) { act.no(t); offer("You said No: ${t.title}") { act.undone(t) } }
+        override fun yes(t: Task) { act.yes(t); offer("Added: ${t.title}") { act.unyes(t) } }
+        override fun drop(t: Task) { act.drop(t); offer("Not needed: ${t.title}") { act.undone(t) } }
+        override fun many(kind: Many, l: List<Task>, s: Space?) {
+            if (l.isEmpty()) return; val n = if (l.size == 1) "1 task" else "${l.size} tasks"
+            when (kind) {
+                Many.DONE -> { l.forEach(act::done); offer("$n marked done") { l.forEach(act::undone) } }
+                Many.DROP -> { l.forEach(act::drop); offer("$n closed as not needed") { l.forEach(act::undone) } }
+                Many.NO -> { l.forEach(act::no); offer("You said No to $n") { l.forEach(act::undone) } }
+                Many.YES -> { l.forEach(act::yes); offer("$n added") { l.asReversed().forEach(act::unyes) } }
+                Many.MOVE -> if (s != null) { l.forEach { act.place(it, s) }; offer("$n moved to ${s.label}") { l.forEach { act.place(it, it.space) } } }
+            }
+        }
+    } }
     val s = all.only(space); val mail = s.mails.find { it.id == open }
     BackHandler(open != null) { open = null }
     LaunchedEffect(hearing != null) { if (hearing != null) { tab = 1; open = null } }
     Scaffold(bottomBar = {
         Column(Modifier.background(Card).imePadding()) {
             ended?.let { t -> if (tab != 4) Took(t, { a.took(t, it); ended = null }, { a.undone(t); ended = null }) { ended = null } }
+            undo?.let { (text, f) -> if (tab != 4) Row(Modifier.fillMaxWidth().padding(16.dp, 6.dp, 8.dp, 0.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(text, Modifier.weight(1f), maxLines = 2, fontWeight = FontWeight.Medium); TextButton({ f(); undo = null }) { Text("Undo") }; TextButton({ undo = null }) { Text("OK") } } }
             if (tab != 4) InputBar(a, hearing, note) { tab = 1; open = null }
             if (!WindowInsets.isImeVisible) NavigationBar(containerColor = Card) {
                 listOf("Today", "Talk", "Tasks", "Messages", "Setup").forEachIndexed { i, n ->
@@ -321,12 +347,14 @@ private fun LazyListScope.head(t: String, sub: String? = null) = item {
 @Composable
 private fun Page(content: LazyListScope.() -> Unit) = LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp, 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Today(s: Screen, all: Screen, status: String, now: LocalDateTime, a: Actions, open: (String) -> Unit) {
     // Planned over all spaces, so two spaces never get the same time; only the open space is shown.
     val (days, left) = remember(all, now.withSecond(0).withNano(0)) { Ahead.days(all.tasks, listOf(all.busy) + all.ahead, now, all.times) }
     val ids = s.tasks.map { it.id }.toSet(); val ask = s.tasks.filter { it.ask }; var view by remember { mutableIntStateOf(0) }
     val warn = s.mails.filter { it.verdict == Verdict.WARN && it.received.isAfter(now.minusDays(3)) }
+    var picked by remember { mutableStateOf<Set<Long>?>(null) }; BackHandler(picked != null) { picked = null }; if (ask.isEmpty() && picked != null) picked = null
     Page {
         item {
             Text(now.format(dayFmt), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -339,7 +367,13 @@ private fun Today(s: Screen, all: Screen, status: String, now: LocalDateTime, a:
         if (s.notice.isNotEmpty()) item { Text(s.notice, color = Alert) }
         if (ask.isNotEmpty()) {
             head("Is this work for you?", "I am not sure about these. Yes adds the task and trusts the sender.")
-            items(ask, { "a${it.id}" }) { t -> TaskCard(t, open) {
+            if (ask.size > 1) item { FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { val p = picked; val l = ask.filter { it.id in p.orEmpty() }
+                if (p == null) OutlinedButton({ picked = emptySet() }) { Text("Select") } else {
+                    OutlinedButton({ picked = if (l.size == ask.size) emptySet() else ask.map { it.id }.toSet() }) { Text(if (l.size == ask.size) "Select none" else "Select all") }
+                    OutlinedButton({ a.many(Many.NO, l); picked = null }, enabled = l.isNotEmpty()) { Text("No to ${l.size}") }
+                    Button({ a.many(Many.YES, l); picked = null }, enabled = l.isNotEmpty()) { Text("Yes to ${l.size}") }
+                    TextButton({ picked = null }) { Text("Cancel") } } } }
+            items(ask, { "a${it.id}" }) { t -> TaskCard(t, open, picked = picked?.contains(t.id), pick = { picked = picked.orEmpty().toggle(t.id) }) {
                 TextButton({ a.no(t) }) { Text("No") }; Button({ a.yes(t) }) { Text("Yes") }
             } }
         }
@@ -374,21 +408,25 @@ private fun Today(s: Screen, all: Screen, status: String, now: LocalDateTime, a:
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun TaskCard(t: Task, open: (String) -> Unit, note: String? = null, buttons: @Composable RowScope.() -> Unit) = Surface(color = Card, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
-    Column(Modifier.padding(14.dp, 12.dp, 8.dp, 4.dp)) {
+private fun TaskCard(t: Task, open: (String) -> Unit, note: String? = null, picked: Boolean? = null, pick: (() -> Unit)? = null, buttons: @Composable RowScope.() -> Unit) = Surface(color = if (picked == true) MaterialTheme.colorScheme.secondaryContainer else Card, shape = RoundedCornerShape(10.dp),
+    modifier = Modifier.fillMaxWidth().then(if (pick == null) Modifier else if (picked != null) Modifier.toggleable(picked, role = androidx.compose.ui.semantics.Role.Checkbox) { pick() } else Modifier.combinedClickable(onLongClickLabel = "Select", onLongClick = pick) {})) {
+    Row(verticalAlignment = Alignment.CenterVertically) { if (picked != null) Checkbox(picked, null, Modifier.padding(start = 12.dp))
+    Column(Modifier.padding(14.dp, 12.dp, 8.dp, if (picked != null) 12.dp else 4.dp)) {
         Text(t.title, fontWeight = FontWeight.Medium)
         val due = t.due?.let { "Due ${it.format(dayFmt)}" + if (it.hour == 23 && it.minute == 59) (t.dueWords?.let { w -> " (\"$w\")" } ?: "") else ", ${it.format(timeFmt)}" } ?: t.dueWords?.let { "Due: \"$it\"" }
         Text(listOfNotNull(t.space.label, due, if (t.urgent) "Urgent" else null).joinToString("  ·  "), style = MaterialTheme.typography.bodySmall,
             color = if (t.urgent) Alert else MaterialTheme.colorScheme.onSurfaceVariant)
         if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = Alert)
         if (t.ask || t.why.contains("check")) Text(t.why, style = MaterialTheme.typography.bodySmall)
-        Row(Modifier.fillMaxWidth(), Arrangement.End, Alignment.CenterVertically) {
+        if (picked == null) Row(Modifier.fillMaxWidth(), Arrangement.End, Alignment.CenterVertically) {
             if (t.mailId != null) { TextButton({ open(t.mailId) }) { Text("See message") }; Spacer(Modifier.weight(1f)) }
             buttons()
         }
-    }
+    } }
 }
+private fun Set<Long>.toggle(id: Long) = if (id in this) this - id else this + id
 
 @Composable
 private fun Chips(sel: Space?, all: Boolean, pick: (Space?) -> Unit) = Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
@@ -396,20 +434,43 @@ private fun Chips(sel: Space?, all: Boolean, pick: (Space?) -> Unit) = Row(Modif
     Space.entries.filter { it != Space.IGNORE }.forEach { FilterChip(sel == it, { pick(it) }, { Text(it.label) }) }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Tasks(s: Screen, sp: Space?, a: Actions, open: (String) -> Unit) {
-    var text by remember { mutableStateOf("") }
-    val list = Planner.order(s.tasks)
-    Page {
-        item { Text("Tasks", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
-        item { Row(verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(text, { text = it }, Modifier.weight(1f), label = { Text("Add a${sp?.let { " " + it.label.lowercase() } ?: ""} task") }, singleLine = true)
-            TextButton({ a.add(text.trim(), sp ?: Memory.guess(text) ?: Space.PERSONAL); text = "" }, enabled = text.isNotBlank()) { Text("Add") }
+    var text by remember { mutableStateOf("") }; var old by remember { mutableStateOf(false) }; var menu by remember { mutableStateOf(false) }
+    var picked by remember { mutableStateOf<Set<Long>?>(null) }; BackHandler(picked != null) { picked = null }
+    val list = Planner.order(s.tasks); if (list.isEmpty() && picked != null) picked = null
+    val l = list.filter { it.id in picked.orEmpty() } // only what is on the screen now can be changed
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f)) { Page {
+            item { Text("Tasks", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+            item { FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(!old, { old = false }, { Text("Open (${list.size})") }); FilterChip(old, { old = true; picked = null }, { Text("Recently closed (${s.closed.size})") })
+                if (!old && picked == null && list.isNotEmpty()) TextButton({ picked = emptySet() }) { Text("Select") } } }
+            if (old) {
+                item { Text(if (s.closed.isEmpty()) "Nothing was closed in the last 30 days." else "Tapped by mistake? Bring it back here. Kept in this list for 30 days.", style = MaterialTheme.typography.bodySmall) }
+                items(s.closed, { "c${it.id}" }) { t -> TaskCard(t.copy(urgent = false, ask = false, why = ""), open, null) {
+                    Text(closedText(t), Modifier.weight(1f).padding(end = 8.dp), style = MaterialTheme.typography.bodySmall); TextButton({ a.undone(t) }) { Text("Bring back") } } }
+            } else {
+                if (picked == null) item { Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(text, { text = it }, Modifier.weight(1f), label = { Text("Add a${sp?.let { " " + it.label.lowercase() } ?: ""} task") }, singleLine = true)
+                    TextButton({ a.add(text.trim(), sp ?: Memory.guess(text) ?: Space.PERSONAL); text = "" }, enabled = text.isNotBlank()) { Text("Add") }
+                } }
+                if (list.isEmpty()) item { Text("No open tasks here.") }
+                grouped(list, Task::space, sp == null, { it.id }) { t -> TaskCard(t, open, picked = picked?.contains(t.id), pick = { picked = picked.orEmpty().toggle(t.id) }) { TextButton({ a.done(t) }) { Text("Done") } } }
+            }
         } }
-        if (list.isEmpty()) item { Text("No open tasks here.") }
-        grouped(list, Task::space, sp == null, { it.id }) { t -> TaskCard(t, open) { TextButton({ a.done(t) }) { Text("Done") } } }
+        if (picked != null) Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondaryContainer).padding(16.dp, 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) { Text("${l.size} selected", Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                TextButton({ picked = if (l.size == list.size) emptySet() else list.map { it.id }.toSet() }) { Text(if (l.size == list.size) "Select none" else "Select all") }; TextButton({ picked = null }) { Text("Cancel") } }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { val on = l.isNotEmpty()
+                Button({ a.many(Many.DONE, l); picked = null }, enabled = on) { Text("Mark done") }
+                OutlinedButton({ a.many(Many.DROP, l); picked = null }, enabled = on) { Text("Not needed") }
+                Box { OutlinedButton({ menu = true }, enabled = on) { Text("Move") }; DropdownMenu(menu, { menu = false }) { Space.entries.filter { it != Space.IGNORE }.forEach { x -> DropdownMenuItem({ Text("To ${x.label}") }, { menu = false; a.many(Many.MOVE, l, x); picked = null }) } } } }
+        }
     }
 }
+private fun closedText(t: Task) = when (t.how) { How.DONE -> "Done"; How.NO -> "You said No"; How.DROPPED -> "Not needed"; How.AUTO -> "Closed by the app"; How.IGNORED -> "Sender ignored"; else -> "Closed earlier" } + (t.closed?.let { ", ${it.format(dayFmt)}, ${it.format(timeFmt)}" } ?: "")
 
 @Composable
 private fun Mails(s: Screen, sp: Space?, open: (String) -> Unit) {
