@@ -78,7 +78,7 @@ object Sync {
 class BriefWorker(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
     override suspend fun doWork(): Result {
         val ok = try { withTimeoutOrNull(8 * 60_000L) { Sync.run(applicationContext) } ?: false } finally { schedule(applicationContext) }
-        withContext(Dispatchers.IO) { Backup.daily(applicationContext) }
+        withContext(Dispatchers.IO) { Backup.daily(applicationContext); runCatching { Link.push(applicationContext) } }
         notifyBrief(applicationContext, ok)
         return Result.success()
     }

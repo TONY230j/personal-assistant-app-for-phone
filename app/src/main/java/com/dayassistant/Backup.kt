@@ -53,8 +53,7 @@ object Lock {
 
 /** Keeps the recovery code on this phone, locked by the phone's secure storage, so daily backups need no typing. */
 interface CodeBox { fun get(): String?; fun set(code: String) }
-class PhoneCodeBox(c: Context) : CodeBox {
-    private val p = Backup.prefs(c)
+class PhoneCodeBox(c: Context, private val p: android.content.SharedPreferences = Backup.prefs(c)) : CodeBox {
     override fun get(): String? = p.getString("code", null)?.let { val b = Base64.decode(it, Base64.NO_WRAP); String(Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, b, 0, 12)) }.doFinal(b, 12, b.size - 12)) }
     override fun set(code: String) { val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }; p.edit().putString("code", Base64.encodeToString(c.iv + c.doFinal(code.toByteArray()), Base64.NO_WRAP)).commit() }
     private fun key(): SecretKey {

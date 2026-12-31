@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
             val s by produceState(Screen(), tick) {
                 value = withContext(Dispatchers.IO) { Store(c).use { Screen(it.tasks(), it.mails(), PhoneCalendar.day(c, LocalDate.now()), PhoneCalendar.allowed(c), it.facts(), it.talk(), (1L..6L).map { d -> PhoneCalendar.day(c, LocalDate.now().plusDays(d)) }, it.times(), it.clients(), it.invoices(), it.posts(), notice(c, it), it.closed(LocalDateTime.now())) } }
             }
+            LaunchedEffect(tick) { withContext(Dispatchers.IO) { Link.soon(c.applicationContext) } }
             val look by Looks.now.collectAsState(); val dark = Looks.dark(look)
             LaunchedEffect(dark) { val t = android.graphics.Color.TRANSPARENT; val st = if (dark) androidx.activity.SystemBarStyle.dark(t) else androidx.activity.SystemBarStyle.light(t, t); enableEdgeToEdge(st, st) }
             val space by Spaces.now.collectAsState()
@@ -603,6 +604,8 @@ fun Setup() {
         item { OutlinedButton({ c.startActivity(android.content.Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${c.packageName}"))) }) { Text("Open app settings") } }
         head("8. Backup", "Tasks, memory, clients, invoices, content calendar and messages, locked with your code. Not inside: your Gmail password and the AI file.")
         item { BackupCard() }
+        head("9. Other devices", "See your work on a laptop, tablet or other phone, with any internet. Viewing only for now.")
+        item { LinkCard() }
         head("Your data")
         item { TextButton({ wipe = true }) { Text("Delete all saved messages, tasks and memory", color = Alert) } }
     }
