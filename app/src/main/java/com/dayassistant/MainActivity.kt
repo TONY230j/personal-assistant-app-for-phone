@@ -12,7 +12,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -294,7 +294,7 @@ private fun Talk(s: Screen, status: String, thinking: Boolean, a: Actions) {
         if (memory) Page {
             item { Text("What you told me. Say or type \"Remember that...\" to add more. It stays on this phone, also after app updates.", style = MaterialTheme.typography.bodySmall) }
             grouped(s.facts, Fact::space, s.facts.map { it.space }.distinct().size > 1, { it.id }) { f -> Surface(color = Card, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) { Row(Modifier.padding(14.dp, 6.dp, 4.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) { Text(f.text); Text(f.at.format(dayFmt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                Column(Modifier.weight(1f)) { SelectionContainer { Text(f.text) }; Text(f.at.format(dayFmt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 var menu by remember { mutableStateOf(false) }
                 Box { TextButton({ menu = true }) { Text("Move") }; DropdownMenu(menu, { menu = false }) { Space.entries.filter { it != Space.IGNORE && it != f.space }.forEach { x -> DropdownMenuItem({ Text(x.label) }, { menu = false; a.moveFact(f, x) }) } } }
                 TextButton({ a.forget(f) }) { Text("Delete") }
@@ -310,7 +310,7 @@ private fun Talk(s: Screen, status: String, thinking: Boolean, a: Actions) {
                 } }
                 if (!thinking && last != null && last.text.startsWith(Memory.NOT_SAVED) && before != null) item { Button({ a.command("research ${before.text}") }) { Text("Research it") } }
                 items(s.talk.reversed(), { it.id }) { x -> Row(Modifier.fillMaxWidth(), if (x.mine) Arrangement.End else Arrangement.Start) {
-                    Surface(color = if (x.mine) MaterialTheme.colorScheme.secondaryContainer else Card, shape = RoundedCornerShape(14.dp), modifier = Modifier.widthIn(max = 310.dp)) { Text(links(x.text), Modifier.padding(14.dp, 10.dp)) }
+                    Surface(color = if (x.mine) MaterialTheme.colorScheme.secondaryContainer else Card, shape = RoundedCornerShape(14.dp), modifier = Modifier.widthIn(max = 310.dp)) { SelectionContainer { Text(links(x.text), Modifier.padding(14.dp, 10.dp)) } }
                 } }
                 if (s.talk.isEmpty()) item { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Tap Speak, or type below. For example:")
@@ -409,13 +409,15 @@ private fun Today(s: Screen, all: Screen, status: String, now: LocalDateTime, a:
     }
 }
 
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+private fun copy(c: Context, text: String) = c.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText("text", text))
+
 @Composable
 private fun TaskCard(t: Task, open: (String) -> Unit, note: String? = null, picked: Boolean? = null, pick: (() -> Unit)? = null, buttons: @Composable RowScope.() -> Unit) = Surface(color = if (picked == true) MaterialTheme.colorScheme.secondaryContainer else Card, shape = RoundedCornerShape(10.dp),
-    modifier = Modifier.fillMaxWidth().then(if (pick == null) Modifier else if (picked != null) Modifier.toggleable(picked, role = androidx.compose.ui.semantics.Role.Checkbox) { pick() } else Modifier.combinedClickable(onLongClickLabel = "Select", onLongClick = pick) {})) {
+    modifier = Modifier.fillMaxWidth().then(if (pick != null && picked != null) Modifier.toggleable(picked, role = androidx.compose.ui.semantics.Role.Checkbox) { pick() } else Modifier)) {
     Row(verticalAlignment = Alignment.CenterVertically) { if (picked != null) Checkbox(picked, null, Modifier.padding(start = 12.dp))
     Column(Modifier.padding(14.dp, 12.dp, 8.dp, if (picked != null) 12.dp else 4.dp)) {
-        Text(t.title, fontWeight = FontWeight.Medium)
+        // While ticking, a press anywhere on the card ticks it, so text is selectable only outside that mode.
+        if (picked != null) Text(t.title, fontWeight = FontWeight.Medium) else SelectionContainer { Text(t.title, fontWeight = FontWeight.Medium) }
         val due = t.due?.let { "Due ${it.format(dayFmt)}" + if (it.hour == 23 && it.minute == 59) (t.dueWords?.let { w -> " (\"$w\")" } ?: "") else ", ${it.format(timeFmt)}" } ?: t.dueWords?.let { "Due: \"$it\"" }
         Text(listOfNotNull(t.space.label, due, if (t.urgent) "Urgent" else null).joinToString("  ·  "), style = MaterialTheme.typography.bodySmall,
             color = if (t.urgent) Alert else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -438,7 +440,7 @@ private fun Chips(sel: Space?, all: Boolean, pick: (Space?) -> Unit) = Row(Modif
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Tasks(s: Screen, sp: Space?, a: Actions, open: (String) -> Unit) {
-    var text by remember { mutableStateOf("") }; var old by remember { mutableStateOf(false) }; var menu by remember { mutableStateOf(false) }
+    val c = LocalContext.current; var text by remember { mutableStateOf("") }; var old by remember { mutableStateOf(false) }; var menu by remember { mutableStateOf(false) }
     var picked by remember { mutableStateOf<Set<Long>?>(null) }; BackHandler(picked != null) { picked = null }
     val list = Planner.order(s.tasks); if (list.isEmpty() && picked != null) picked = null
     val l = list.filter { it.id in picked.orEmpty() } // only what is on the screen now can be changed
@@ -467,6 +469,7 @@ private fun Tasks(s: Screen, sp: Space?, a: Actions, open: (String) -> Unit) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { val on = l.isNotEmpty()
                 Button({ a.many(Many.DONE, l); picked = null }, enabled = on) { Text("Mark done") }
                 OutlinedButton({ a.many(Many.DROP, l); picked = null }, enabled = on) { Text("Not needed") }
+                OutlinedButton({ copy(c, l.joinToString("\n") { "• " + it.title }); picked = null }, enabled = on) { Text("Copy") }
                 Box { OutlinedButton({ menu = true }, enabled = on) { Text("Move") }; DropdownMenu(menu, { menu = false }) { Space.entries.filter { it != Space.IGNORE }.forEach { x -> DropdownMenuItem({ Text("To ${x.label}") }, { menu = false; a.many(Many.MOVE, l, x); picked = null }) } } } }
         }
     }
@@ -496,15 +499,16 @@ private fun MailRow(m: SavedMail, open: (String) -> Unit) = Surface(color = Card
 @Composable
 private fun MailDetail(m: SavedMail, a: Actions, back: () -> Unit) = Page {
     item { TextButton(back) { Text("Back") } }
-    item { Text(m.subject.ifBlank { "(no subject)" }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold); Text("${m.source}: ${m.sender}\n${if (m.whatsApp) "" else m.address + "\n"}${m.received.format(dayFmt)}, ${m.received.format(timeFmt)}", style = MaterialTheme.typography.bodySmall) }
-    if (m.summary.isNotEmpty()) { head("Summary", "Written by the AI. The original is below."); item { Text(m.summary) } }
+    item { SelectionContainer { Column { Text(m.subject.ifBlank { "(no subject)" }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold); Text("${m.source}: ${m.sender}\n${if (m.whatsApp) "" else m.address + "\n"}${m.received.format(dayFmt)}, ${m.received.format(timeFmt)}", style = MaterialTheme.typography.bodySmall) } } }
+    if (m.summary.isNotEmpty()) { head("Summary", "Written by the AI. The original is below."); item { SelectionContainer { Text(m.summary) } } }
     item { Text("Why: ${m.why}", color = if (m.verdict == Verdict.WARN) Alert else Pine) }
     if (m.cut) item { Text(if (m.whatsApp) "Long chat: only the latest part was read." else "Long mail: only the first part was read. Open Gmail for the rest.", color = Alert) }
     head("Wrong place? Move this sender to")
     item { Chips(m.space, false) { it?.let { s -> a.move(m, s) } } }
     item { OutlinedButton({ a.move(m, Space.IGNORE) }) { Text("Always ignore this sender") } }
-    head("Original message")
-    item { Surface(color = Card, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) { Text(m.body.ifBlank { "(no text)" }, Modifier.padding(14.dp)) } }
+    head("Original message", "Press and hold the text to select part of it.")
+    item { val c = LocalContext.current; OutlinedButton({ copy(c, m.body) }, enabled = m.body.isNotBlank()) { Text("Copy message") } }
+    item { Surface(color = Card, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) { SelectionContainer { Text(m.body.ifBlank { "(no text)" }, Modifier.padding(14.dp)) } } }
 }
 
 @Composable

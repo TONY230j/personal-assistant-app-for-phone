@@ -1,4 +1,4 @@
-# Day Assistant (v1.1.1)
+# Day Assistant (v1.1.2)
 Free, private assistant for one Android phone. Reads Gmail (read only), new WhatsApp notifications and the phone calendar, finds work, plans the day, reminds.
 
     Gmail (IMAP) + WhatsApp notifications + open WhatsApp chat -> free AI on the phone -> fixed safety rules
@@ -13,7 +13,7 @@ Free, private assistant for one Android phone. Reads Gmail (read only), new What
 | # | Item | Status |
 |---|---|---|
 | 1 | Free AI tested on 67 invented messages and 22 invented chats | Done (Verified) |
-| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 81 automated tests) |
+| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 82 automated tests) |
 | 3 | On the real phone | Gmail login, mail reading and sorting confirmed by screenshot (v0.9). Speed, calendar, reminders, voice: Needs Verification |
 | 4 | Checked against about 50 real mails | In Progress: adverts and wrong dates found and fixed in v0.9.1 and v0.9.2, not yet confirmed |
 | 5 | WhatsApp notifications and open-chat reading | Working on the real phone. Android turns chat reading off after an app update |
@@ -34,7 +34,8 @@ Free, private assistant for one Android phone. Reads Gmail (read only), new What
 ## Undo and selecting
 ```text
 Tap No / Yes / Done -> Undo bar stays until you act -> missed it? Tasks > Recently closed (30 days) > Bring back
-Select, or press and hold -> tick several -> Mark done | Not needed | Move -> one Undo for all
+Select -> tick several -> Mark done | Not needed | Move -> one Undo for all; or Copy
+Press and hold text (open message, task title, chat answer, memory) -> normal text selection -> Copy
 ```
 Bringing back a question also takes back its "No". Undoing a "Yes" also takes back the trust in that sender.
 

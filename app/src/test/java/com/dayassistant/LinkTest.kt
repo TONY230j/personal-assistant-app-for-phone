@@ -22,7 +22,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35], qualifiers = "w411dp-h914dp-xxhdpi")
 class LinkTest {
     @get:Rule val rule = createAndroidComposeRule<androidx.activity.ComponentActivity>()
-    private val c get() = ApplicationProvider.getApplicationContext<Context>(); private val now = LocalDateTime.now().withNano(0); private val addr = "my-day-default-rtdb.asia-southeast1.firebasedatabase.app"
+    private val c get() = ApplicationProvider.getApplicationContext<Context>(); private val now = java.time.LocalDate.now().atTime(10, 2); private val addr = "my-day-default-rtdb.asia-southeast1.firebasedatabase.app"
     class Mem : CodeBox { var x: String? = null; override fun get() = x; override fun set(code: String) { x = code } }
     /** Behaves like Firebase with the app's rules. */
     class Fake(var key: String?, var open: Boolean = false, var down: Boolean = false) : Wire() {

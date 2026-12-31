@@ -8,7 +8,7 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "com.dayassistant"
-        minSdk = 31; targetSdk = 36; versionCode = 15; versionName = "1.1.1"
+        minSdk = 31; targetSdk = 36; versionCode = 16; versionName = "1.1.2"
         ndk { abiFilters += "arm64-v8a" }
     }
     buildFeatures { compose = true }

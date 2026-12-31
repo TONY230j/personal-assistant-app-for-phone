@@ -247,9 +247,30 @@ class AppTest {
         rule.setContent { App(s.value, "", now, act) {} }; fun tap(n: String) = rule.onNodeWithText(n).performClick()
         rule.onAllNodesWithText("No")[0].performClick(); took("no4"); rule.onNodeWithText("You said No: Q one").assertExists(); tap("Undo"); took("back4"); rule.onNodeWithText("Undo").assertDoesNotExist()
         rule.onAllNodesWithText("Yes")[1].performClick(); took("yes5"); tap("Undo"); took("unyes5"); tap("Select"); shot("pickask"); rule.onNodeWithText("No to 0").assertIsNotEnabled(); tap("Select all"); tap("No to 2"); took("no4", "no5"); tap("Undo"); took("back4", "back5")
-        rule.onNodeWithText("Tasks").performClick(); rule.onNodeWithText("Beta").performTouchInput { longClick() }; rule.onNodeWithText("1 selected").assertExists(); tap("Gamma"); rule.onNodeWithText("2 selected").assertExists(); shot("pick"); tap("Mark done"); took("done2", "done3"); tap("Undo"); took("back2", "back3")
+        rule.onNodeWithText("Tasks").performClick(); tap("Select"); tap("Beta"); rule.onNodeWithText("1 selected").assertExists(); tap("Gamma"); rule.onNodeWithText("2 selected").assertExists(); shot("pick"); tap("Mark done"); took("done2", "done3"); tap("Undo"); took("back2", "back3")
         tap("Select"); tap("Alpha"); tap("Not needed"); took("drop1"); shot("undo"); tap("OK"); tap("Select"); tap("Select all"); tap("Move"); tap("To Freelancing"); took("FREELANCE1", "FREELANCE2", "FREELANCE3"); tap("Undo"); took("JOB1", "JOB2", "PERSONAL3")
         tap("Select"); tap("Select all"); s.value = s.value.copy(tasks = s.value.tasks.filter { it.id != 1L }); rule.onNodeWithText("2 selected").assertExists(); tap("Cancel")
         tap("Recently closed (1)"); rule.onNodeWithText("You said No", substring = true).assertExists(); shot("closed"); tap("Bring back"); took("back9")
     }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Config(shadows = [NoMagnifier::class])
+    @Test fun textCanBeSelectedAndCopied() {
+        val clip = ApplicationProvider.getApplicationContext<android.content.Context>().getSystemService(android.content.ClipboardManager::class.java); fun clipped() = clip.primaryClip?.getItemAt(0)?.text?.toString()
+        val s = Screen(listOf(Task(1, "Logotask", Space.JOB, null, null, false, null), Task(2, "Bannertask", Space.JOB, null, null, false, null)), listOf(SavedMail("m1", "Asha", "a@x.com", "Subjectword", "Bodyword", now, Space.JOB, Verdict.INFO, "x", false)), talk = listOf(Said(1, false, "Answerword")))
+        rule.setContent { App(s, "", now, object : Actions {}) {} }; fun tap(n: String) = rule.onNodeWithText(n).performClick()
+        fun hold(n: String) { clip.clearPrimaryClip(); rule.onNodeWithText(n).performTouchInput { longClick(centerLeft + androidx.compose.ui.geometry.Offset(20f, 0f)) }; rule.waitForIdle()
+            rule.onNode(isFocused()).performKeyInput { withKeyDown(androidx.compose.ui.input.key.Key.CtrlLeft) { pressKey(androidx.compose.ui.input.key.Key.C) } }; rule.waitForIdle(); assertEquals(n, clipped()) }
+        tap("Tasks"); hold("Logotask"); rule.onNodeWithText("1 selected").assertDoesNotExist(); tap("Talk"); hold("Answerword"); tap("Messages"); tap("Asha"); hold("Subjectword"); hold("Bodyword"); shot("selecttext"); clip.clearPrimaryClip(); tap("Copy message"); assertEquals("Bodyword", clipped())
+        tap("Tasks"); tap("Select"); tap("Select all"); shot("pickcopy"); tap("Copy"); assertEquals(setOf("• Logotask", "• Bannertask"), clipped()!!.lines().toSet())
+    }
+}
+
+/** The simulated phone cannot draw Android's text magnifier. */
+@org.robolectric.annotation.Implements(android.widget.Magnifier::class)
+class NoMagnifier {
+    @org.robolectric.annotation.Implementation fun show(x: Float, y: Float) {}
+    @org.robolectric.annotation.Implementation fun show(x: Float, y: Float, a: Float, b: Float) {}
+    @org.robolectric.annotation.Implementation fun update() {}
+    @org.robolectric.annotation.Implementation fun dismiss() {}
 }
