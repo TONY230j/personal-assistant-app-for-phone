@@ -20,7 +20,7 @@ sealed interface Cmd {
     data class Timer(val seconds: Int) : Cmd
     data class WhatsAppText(val text: String) : Cmd
     data class Remind(val text: String, val due: LocalDateTime?) : Cmd
-    data class Pending(val about: String?) : Cmd
+    data class Pending(val about: String?, val open: Boolean = true, val done: Boolean = false, val all: Boolean = false, val today: Boolean = false) : Cmd
     data class Remember(val text: String) : Cmd
     data class Forget(val about: String) : Cmd
     data class Recall(val about: String?) : Cmd
@@ -64,8 +64,8 @@ object Commands {
         r("^i(?:'ve| have)? (?:just )?posted (?:the |my )?(.+)$|^posted (?:the |my )?(.+)$").find(s)?.let { return Cmd.Posted(it.groupValues.drop(1).first { g -> g.isNotEmpty() }) }
         r("^(?:plan|show(?: me)?|what(?:'s| is))(?: my| the)? ?(?:plan|schedule)?(?: for| of)? ?(?:my |the )?(day after tomorrow|today|day|tomorrow|(?:this |next |coming )?week|next 7 days)(?:'s)?(?: plan| schedule)?$").find(s)?.takeIf { r("plan|schedule").containsMatchIn(s) }?.let {
             return when (it.groupValues[1].lowercase()) { "today", "day" -> Cmd.Plan(0, 0); "tomorrow" -> Cmd.Plan(1, 1); "day after tomorrow" -> Cmd.Plan(2, 2); else -> Cmd.Plan(0, 6) } }
-        r("^(?:what(?:'s| is|s)?|show(?: me)?|list)(?: all)?(?: my| the)? (?:is )?(?:pending|tasks|work|to ?do)(?: list| tasks| work)?(?: (?:for|from|with|of) (.+))?$").find(s)?.let { return Cmd.Pending(it.groupValues[1].ifBlank { null }) }
-        r("^(?:remind me|remember|don'?t forget|do not forget) (?:to|about) (.+)$|^remind me (?:that )?(.+)$|^(?:add|create|make|new)(?: a| an)?(?: new)? task(?: to| for|:)? (.+)$").find(s)?.let { return remind(it.groupValues.drop(1).first { g -> g.isNotEmpty() }, now) }
+        tasks(s)?.let { return it }
+        r("^(?:remind me|remember|don'?t forget|do not forget) (?:to|about) (.+)$|^remind me (?:that )?(.+)$|^(?:add|create|make|new)(?: a| an)?(?: new)? task(?: to| for|:)? (.+)$").find(s)?.let { val t = it.groupValues.drop(1).first { g -> g.isNotEmpty() }; return (if (r("\\btasks\\b|\\blist\\b").containsMatchIn(t)) tasks(t.trimEnd('.', '!', '?')) else null) ?: remind(t, now) }
         r("^(?:do )?(?:some )?(?:research|find out|look into|study)(?: and tell me)?(?: about| on| for|:)? (.+)$").find(s)?.let { return Cmd.Look(it.groupValues[1]) }
         r("^(?:what(?:'s| is| are)? |show (?:me )?|tell me |read (?:me )?|give me )?(?:the )?(?:latest |today'?s |top )*(?:(.+?) )?(?:news|headlines)(?: today)?(?: (?:about|on|for|from|in) (.+?))?(?: today)?$").find(s)?.let { m -> return Cmd.News(m.groupValues[2].ifBlank { m.groupValues[1] }.takeIf { it.isNotBlank() && it.lowercase() !in setOf("the", "latest", "me") }) }
         r("^(?:summari[sz]e|(?:give me |show me )?(?:a |the )?summary (?:of|for)|read(?: me| out)?|what(?:'s| is) (?:new )?in|what are|show(?: me)?)(?: all)?(?: my| the)?(?: today'?s| new| latest| unread)* ?(job|work|office|freelanc\\w*|client|content|personal)? ?(gmails?|e-?mails?|mails?|inbox|whatsapp(?: messages| chats)?|messages?|chats?)(?: today)?(?: from (.+))?$").find(s)?.let { m ->
@@ -97,6 +97,27 @@ object Commands {
         return Cmd.Unknown(s)
     }
 
+    private val TASKWORD = r("\\b(tasks?|works?|todo|pending|incomplete|remaining)\\b")
+    private val LISTWORDS = "task work todo pending incomplete remaining list open left complete completed done finish finished closed show see display read full both item thing statu today tomorrow week need want now current currently everything also separately yet still due".split(" ").toSet()
+    private val LISTSTART = r("^(what|which|how|show|give|list|tell|see|display|read|all|my|full|open|pending|complete|completed|done|finished|closed|incomplete|remaining|tasks?|todo|today|tomorrow|do i|are|any|can|the|i (want|need) (a|the|my|all|to see))\\b")
+    private val STATEMENT = r("\\b(is|are|as) (all )?(done|completed?|finished)$|\\bi(?:'ve)? (have |just )*(finished|completed|done)\\b")
+    private val SPACEWORD = mapOf("job" to "Job", "office" to "Job", "freelance" to "Freelancing", "freelancing" to "Freelancing", "content" to "Content", "personal" to "Personal")
+
+    /** "Give all tasks and list completed and pending": any sentence that holds only task words. The list is read from your tasks, never written by the AI. */
+    fun tasks(said: String): Cmd? {
+        val s = said.replace(r("\\bto[- ]do\\b(?= |s?$)(?! (?:today|now|tomorrow)\\b)"), "todo").replace(r("[.,;:!?]+"), " ").replace(r("\\s+"), " ").trim()
+        r("^what (?:should|do|must|can) i (?:have to |need to )?(?:do|work on|finish)(?: (today|now|tomorrow|this week))?$").find(s)?.let { return when (it.groupValues[1].lowercase()) { "tomorrow" -> Cmd.Plan(1, 1); "this week" -> Cmd.Plan(0, 6); else -> Cmd.Plan(0, 0) } }
+        val did = r("^what (?:have i|did i|i have|i) (?:finish(?:ed)?|completed?|done|do)(?: (?:so far|yet))?(?: (today))?$").find(s); if (did != null) return Cmd.Pending(null, open = false, done = true, today = did.groupValues[1].isNotEmpty())
+        if (!TASKWORD.containsMatchIn(s) || !LISTSTART.containsMatchIn(s) || (STATEMENT.containsMatchIn(s) && !r("^(what|which|how|show|give|list|tell)\\b").containsMatchIn(s))) return null
+        val m = r("^(.+?) (?:for|from|with|of) (?:my |the )?(.+)$").find(s)?.takeIf { TASKWORD.containsMatchIn(it.groupValues[1]) && (Memory.words(it.groupValues[2]) - LISTWORDS).isNotEmpty() }
+        val rest = (Memory.words(m?.groupValues?.get(1) ?: s) - LISTWORDS).toList(); val sp = rest.singleOrNull()?.let { SPACEWORD[it] }; if (rest.isNotEmpty() && (sp == null || m != null)) return null
+        val about = m?.groupValues?.get(2)?.let { SPACEWORD[it.lowercase()] ?: it } ?: sp
+        fun has(w: String) = r("\\b($w)\\b").containsMatchIn(s)
+        val not = has("(not|yet to be|yet to) (done|completed?|finished|finish|closed)|incomplete"); val done = !not && has("completed|complete|done|finished|closed"); val open = not || has("pending|open|remaining|left|due|incomplete") || !done
+        if (about == null && !done) { if (has("today") && !has("pending")) return Cmd.Plan(0, 0); if (has("tomorrow")) return Cmd.Plan(1, 1); if (has("week")) return Cmd.Plan(0, 6) }
+        return Cmd.Pending(about, open, done, has("all|full|everything"), done && !open && has("today"))
+    }
+
     const val UNSURE = "I am not sure what to do with that. Should I remember it, or make it a task?"
     private val QUESTION = r("^(who|what|when|where|which|why|how|do|does|did|is|are|am|was|were|will|should|has|tell me|give me|summari[sz]e|whose)(?:'s|'re)?\\b")
     private val FACT = r("^my .{2,40} (?:is|are) .+|^i(?: am|'m| charge| work| prefer| like| live| use| always| never| usually| have|'ve) .+|^[^,.]{2,40} (?:is|are) my .+")
@@ -118,11 +139,22 @@ object Commands {
         return near.minByOrNull { it.first.length }?.takeIf { b -> near.count { it.first.length == b.first.length } == 1 }
     }
 
-    fun pending(tasks: List<Task>, mails: List<SavedMail>, about: String?): String {
-        val from = mails.associate { it.id to it.sender }
-        val l = Planner.order(tasks).filter { t -> about == null || listOf(t.title, t.space.label, from[t.mailId].orEmpty()).any { it.contains(about, true) } }
-        if (l.isEmpty()) return if (about == null) "No open tasks." else "No open tasks found for $about."
-        return l.take(8).joinToString("\n") { "• ${it.title}" + (from[it.mailId]?.let { s -> " ($s)" } ?: "") } + if (l.size > 8) "\nand ${l.size - 8} more in Tasks" else ""
+    private val dueDay = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.ENGLISH)
+    private fun lines(l: List<Task>, mails: List<SavedMail>, all: Boolean, where: String, extra: (Task) -> String): String {
+        val from = mails.associate { it.id to it.sender }; val max = if (all) 40 else 8
+        return l.take(max).joinToString("\n") { "• ${it.title}" + (from[it.mailId]?.let { s -> " ($s)" } ?: "") + extra(it) } + if (l.size > max) "\nand ${l.size - max} more in $where" else ""
+    }
+    private fun List<Task>.on(about: String?, mails: List<SavedMail>): List<Task> { val from = mails.associate { it.id to it.sender }; return filter { t -> about == null || listOf(t.title, t.space.label, from[t.mailId].orEmpty()).any { it.contains(about, true) } } }
+
+    fun pending(tasks: List<Task>, mails: List<SavedMail>, about: String?, all: Boolean = false, head: Boolean = false): String {
+        val l = Planner.order(tasks).on(about, mails); val ask = tasks.filter { it.ask }.on(about, mails).size
+        val more = if (ask == 0) "" else "\n$ask more ${if (ask == 1) "needs" else "need"} your Yes or No on the Today screen."
+        if (l.isEmpty()) return (if (about == null) "No open tasks." else "No open tasks found for $about.") + more
+        return (if (head || all) "PENDING (${l.size})\n" else "") + lines(l, mails, all, "Tasks") { it.due?.let { d -> ", due ${d.format(dueDay)}" } ?: "" } + more
+    }
+    fun finished(closed: List<Task>, mails: List<SavedMail>, about: String?, all: Boolean, today: Boolean): String {
+        val l = closed.on(about, mails); val span = if (today) "today" else "in the last 30 days"
+        return if (l.isEmpty()) "No tasks completed $span${about?.let { " for $it" } ?: ""}." else "COMPLETED $span (${l.size})\n" + lines(l, mails, all, "Tasks > Recently closed") { it.closed?.let { d -> ", ${d.format(dueDay)}" } ?: "" }
     }
 
     /** Summaries of the last 2 days, each space under its own heading. */
@@ -173,7 +205,9 @@ object Commands {
             is Cmd.WhatsAppText -> go(Intent(Intent.ACTION_SEND).setType("text/plain").setPackage("com.whatsapp").putExtra(Intent.EXTRA_TEXT, x.text), "Choose the chat and press Send yourself.")
             is Cmd.Remind -> { Store(c).use { it.addTask(x.text, space ?: Memory.guess(x.text) ?: Space.PERSONAL, x.due, null, x.due != null && x.due <= now.plusDays(1), null, false, Planner.ASKED) }; Sync.changed.value++
                 if (x.due == null) "Added to Tasks. I found no time in it, so there is no separate reminder." else { Reminder.at(c, x.text, x.due); "I will remind you around ${x.due.toLocalTime()} on ${x.due.toLocalDate()}." } }
-            is Cmd.Pending -> Store(c).use { pending(it.tasks().here(Task::space), it.mails(), x.about) }
+            is Cmd.Pending -> Store(c).use { db -> val all = db.tasks().here(Task::space); val m = db.mails()
+                val done = db.closed(now).here(Task::space).filter { (it.how == How.DONE || it.how == null && !it.ask) && (!x.today || it.closed?.toLocalDate() == today) }
+                listOfNotNull(if (x.open) pending(all, m, x.about, x.all, x.done) else null, if (x.done) finished(done, m, x.about, x.all, x.today) else null).joinToString("\n\n") }
             is Cmd.Summary -> Store(c).use { summary(it.mails(), x, space, now) }
             is Cmd.Open -> {
                 val a = match(x.app, apps(c)) ?: return "I could not find an app called \"${x.app}\"."

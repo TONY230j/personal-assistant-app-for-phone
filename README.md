@@ -1,4 +1,4 @@
-# Day Assistant (v1.1)
+# Day Assistant (v1.1.1)
 Free, private assistant for one Android phone. Reads Gmail (read only), new WhatsApp notifications and the phone calendar, finds work, plans the day, reminds.
 
     Gmail (IMAP) + WhatsApp notifications + open WhatsApp chat -> free AI on the phone -> fixed safety rules
@@ -13,7 +13,7 @@ Free, private assistant for one Android phone. Reads Gmail (read only), new What
 | # | Item | Status |
 |---|---|---|
 | 1 | Free AI tested on 67 invented messages and 22 invented chats | Done (Verified) |
-| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 79 automated tests) |
+| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 81 automated tests) |
 | 3 | On the real phone | Gmail login, mail reading and sorting confirmed by screenshot (v0.9). Speed, calendar, reminders, voice: Needs Verification |
 | 4 | Checked against about 50 real mails | In Progress: adverts and wrong dates found and fixed in v0.9.1 and v0.9.2, not yet confirmed |
 | 5 | WhatsApp notifications and open-chat reading | Working on the real phone. Android turns chat reading off after an app update |
@@ -94,6 +94,8 @@ You type or speak -> Commands.kt (plain rules) -> open app / search / alarm / ti
 ```
 Stops: bank/payment/password apps, password fields, 20 steps, 3 minutes, same screen twice, or your Stop button.
 Navigation on invented screens (single steps): 15 of 16, 9 of 12, 10 of 10. Status on a real phone: Needs Verification.
+
+Task lists ("Give all tasks and list completed and pending") are always read from the saved tasks by `Commands.tasks`, never written by the AI.
 
 ## Voice and memory
 ```text

@@ -126,4 +126,21 @@ class CommandTest {
         assertEquals("Ravi", Memory.client("Ravi is my client")); assertEquals("Asha Rao", Memory.client("Asha Rao is my new client")); assertNull(Memory.client("He is my client")); assertNull(Memory.client("My client is Ravi"))
         assertEquals(Cmd.Paid("Ravi", null, null), p("Ravi paisalu ichadu")); assertEquals(Cmd.Paid("Ravi", null, null), p("Ravi ne paise de diye")); assertEquals(Cmd.Unpaid(null), p("evaru inka dabbulu ivvaledu")); assertEquals(500000L, bill("Ravi ki 5000 invoice cheyyi").paise)
     }
+
+    @Test fun taskListsNeverComeFromTheAi() {
+        val n = java.time.LocalDateTime.of(2026, 12, 31, 21, 41); fun q(s: String) = Commands.parse(s, n)
+        val both = Cmd.Pending(null, true, true)
+        assertEquals(both.copy(done = false), q("What are my tasks and give pending list")); assertEquals(both.copy(all = true), q("Give all tasks.. and list completed and pending")); assertEquals("nothing is added", both.copy(all = true), q("add task Give all tasks.. and list completed and pending"))
+        for (x in listOf("show my tasks", "What is pending?", "my tasks", "pending tasks", "tell me my pending work", "give me the to-do list", "what tasks are left", "how many tasks are pending", "what is not completed in my tasks", "can you show me my tasks please", "I want to see my tasks", "list of pending tasks")) assertEquals(x, Cmd.Pending(null), q(x))
+        for (x in listOf("completed tasks", "show completed work", "which tasks are done", "what have i completed", "list finished tasks")) assertEquals(x, Cmd.Pending(null, false, true), q(x))
+        assertEquals(Cmd.Pending(null, false, true, today = true), q("what did I complete today")); assertEquals(Cmd.Pending("Ravi", true, true), q("show pending and completed tasks for Ravi")); assertEquals(Cmd.Pending("Freelancing"), q("show freelancing tasks")); assertEquals(Cmd.Pending("Job"), q("pending tasks for my job"))
+        assertEquals(Cmd.Plan(0, 0), q("what are my tasks today")); assertEquals(Cmd.Plan(0, 0), q("what should I do today")); assertEquals(Cmd.Plan(1, 1), q("tomorrow's tasks")); assertEquals(Cmd.Plan(0, 6), q("show tasks for this week"))
+        for (x in listOf("What is my pending salary?", "Did Ravi send the task file?", "the logo work is done", "my work is done", "I completed all tasks", "remind me to finish the work list tomorrow", "add task send the price list to Ravi", "add task finish work", "what are my pending payments", "what is the work Ravi wants", "open YouTube")) assertFalse(x, q(x).let { it is Cmd.Pending || it is Cmd.Plan })
+    }
+    @Test fun taskListText() {
+        val n = java.time.LocalDateTime.of(2026, 12, 31, 21, 41); fun t(i: Long, a: Boolean = false) = Task(i, "T$i", Space.JOB, if (i == 1L) n.plusDays(2) else null, null, false, null, false, a)
+        val l = (1L..12L).map { t(it) } + t(20, true)
+        val x = Commands.pending(l, emptyList(), null, true); assertTrue(x, x.startsWith("PENDING (12)\n• T1, due Sat 2 Jan") && x.contains("T12") && x.endsWith("1 more needs your Yes or No on the Today screen.")); assertTrue(Commands.pending(l, emptyList(), null).contains("and 4 more in Tasks"))
+        assertEquals("No tasks completed today.", Commands.finished(emptyList(), emptyList(), null, false, true)); assertEquals("COMPLETED in the last 30 days (1)\n• T3, Thu 31 Dec", Commands.finished(listOf(t(3).copy(closed = n)), emptyList(), null, false, false))
+    }
 }
