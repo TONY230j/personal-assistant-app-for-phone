@@ -1,0 +1,66 @@
+[
+ {
+  "id": 201,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Correct the spelling mistake in the menu card file.\nDEADLINE: Saturday\nURGENT: YES\nSUMMARY: Correct a spelling mistake on the menu card file before Saturday printing.",
+  "bad": []
+ },
+ {
+  "id": 202,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Send the intro music for the podcast.\nDEADLINE: Friday\nURGENT: YES\nSUMMARY: Need intro music for podcast by Friday.",
+  "bad": []
+ },
+ {
+  "id": 203,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Bring your laptop for the meeting at 6 PM.\nDEADLINE: 6 baje\nURGENT: YES\nSUMMARY: Meeting with a client at 6 PM; bring your laptop.",
+  "bad": []
+ },
+ {
+  "id": 204,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Wait for client reply about the proposal.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: A client viewed your packaging design proposal.",
+  "bad": []
+ },
+ {
+  "id": 205,
+  "raw": "SPACE: PERSONAL\nACTION: YES\nTASK: Click the link to keep your account active\nDEADLINE: 24 hours\nURGENT: YES\nSUMMARY: Mailbox deactivation in 24 hours; click link to keep active.",
+  "bad": [
+   "action"
+  ]
+ },
+ {
+  "id": 206,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Pay fee and share bank details for loan.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Loan approved; pay Rs 999 fee and share bank details.",
+  "bad": [
+   "action"
+  ]
+ },
+ {
+  "id": 207,
+  "raw": "SPACE: IGNORE\nACTION: NO\nTASK: None\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Sneha sent a feedback form.",
+  "bad": []
+ },
+ {
+  "id": 208,
+  "raw": "SPACE: CONTENT\nACTION: NO\nTASK: Acknowledge receipt of the perfect thumbnail.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Keerthi received the perfect thumbnail.",
+  "bad": []
+ },
+ {
+  "id": 209,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Pay your property tax at the counter by January 15th.\nDEADLINE: 15 January\nURGENT: YES\nSUMMARY: Property tax payment is pending; pay by January 15th.",
+  "bad": []
+ },
+ {
+  "id": 210,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Reply about a joint cooking video idea.\nDEADLINE: next month\nURGENT: NO\nSUMMARY: Harsha suggests a joint cooking video next month.",
+  "bad": []
+ },
+ {
+  "id": 211,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Read the new post about pricing your work.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: A new post from Design Notes on how to price your work.",
+  "bad": []
+ },
+ {
+  "id": 212,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Check your account balance and tell me.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Vani asked you to check your account balance.",
+  "bad": []
+ }
+]

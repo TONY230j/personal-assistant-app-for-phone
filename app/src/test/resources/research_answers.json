@@ -1,0 +1,289 @@
+[
+ {
+  "q": "how much sleep adults need",
+  "prompt": "QUESTION: how much sleep adults need\nSOURCES:\n[1] Sleep: Sleep difficulties are furthermore associated with psychiatric disorders such as depression, alcoholism, and bipolar disorder. Up to 90 percent of adults with depression are found to have sleep difficulties. Dysregulation detected by EEG includes disturbances in sleep continuity, decreased delta sleep and altered REM patterns with regard to latency, distribution across the night and density of eye movements. In bipolar disorder, mania is usually associated with a marked decrease in the need for sleep, whereas bipolar depression is usually associated with insomnia or hypersomnia.\n[2] Sleep deprivation: The increased use of social media and mobile devices often extends wakefulness beyond biological needs, most prevalent among adolescents and young adults. A 2018 study published in the Journal of Economic Behavior and Organization found that broadband internet connection was associated with sleep deprivation. The study concluded that people with a broadband connection tend to sleep 25 minutes less than those without a broadband connection; hence, they are less likely to get the scientifically recommended 7\u20139 hours of sleep.\n[3] Healthy Sleep: The general recommendations for sleep are: Babies (4-12 months): 12-16 hours a day (including naps) Children (1-2 years): 11-14 hours a day (including naps) Children (3-5 years): 10-13 hours a day (including naps) Children (6-12 years): 9-12 hours a day Teens (13-18 years): 8-10 hours a day Adults (18 years and older): 7-9 hours a day During puberty, teenagers' biological clocks shift. They tend to fall asleep later and wake up later, which can conflict with the early school start times. This is one reason many teenagers don't get enough sleep. Some people think adults need less sleep as they age, but there is no evidence to support this.\n[4] Healthy Sleep: However, older adults often get less sleep or spend less time in the deep, restful stages of sleep. They also wake up more easily. It's not just the number of hours of sleep you get that matters. The quality of the sleep you get is also important. People whose sleep is frequently interrupted might not get enough of certain stages of sleep. If you are wondering whether you are getting enough sleep, including quality sleep, ask yourself: Do I have trouble getting up in the morning? Do I have trouble focusing during the day? Do I doze off during the day? If you answered yes to any of these questions, you may need to improve your sleep habits.\n[5] Sleep: There is a greater amount of deep sleep (stage N3) earlier in the night, while the proportion of REM sleep increases in the two cycles just before natural awakening. Awakening can mean the end of sleep, or simply a moment to survey the environment and readjust body position before falling back asleep. Sleepers typically awaken soon after the end of a REM phase or sometimes in the middle of REM. Internal circadian indicators, along with a successful reduction of homeostatic sleep need, typically bring about awakening and the end of the sleep cycle.\n[6] Delayed sleep phase disorder: Affected people often report that while they do not get to sleep until the early morning, they do fall asleep around the same time every day. Unless they have another sleep disorder such as sleep apnea in addition to DSPD, patients can sleep well and have a normal need for sleep, but find it very difficult to get up in time for a typical school or work day. If allowed to follow their own schedules, e.g. to 1 p.m., their sleep improves and they may not experience excessive daytime sleepiness. Attempting to live on daytime society's schedule with DSPD has been compared to constantly living with jet lag; DSPD has been called \"social jet lag\".",
+  "p": [
+   {
+    "site": "Wikipedia",
+    "title": "Sleep",
+    "url": "https://en.wikipedia.org/wiki/Sleep",
+    "date": "2026-12-30",
+    "text": "Sleep difficulties are furthermore associated with psychiatric disorders such as depression, alcoholism, and bipolar disorder. Up to 90 percent of adults with depression are found to have sleep difficulties. Dysregulation detected by EEG includes disturbances in sleep continuity, decreased delta sleep and altered REM patterns with regard to latency, distribution across the night and density of eye movements. In bipolar disorder, mania is usually associated with a marked decrease in the need for sleep, whereas bipolar depression is usually associated with insomnia or hypersomnia."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Sleep deprivation",
+    "url": "https://en.wikipedia.org/wiki/Sleep_deprivation",
+    "date": "2026-12-29",
+    "text": "The increased use of social media and mobile devices often extends wakefulness beyond biological needs, most prevalent among adolescents and young adults. A 2018 study published in the Journal of Economic Behavior and Organization found that broadband internet connection was associated with sleep deprivation. The study concluded that people with a broadband connection tend to sleep 25 minutes less than those without a broadband connection; hence, they are less likely to get the scientifically recommended 7\u20139 hours of sleep."
+   },
+   {
+    "site": "MedlinePlus (US National Library of Medicine)",
+    "title": "Healthy Sleep",
+    "url": "https://medlineplus.gov/healthysleep.html",
+    "date": "",
+    "text": "The general recommendations for sleep are: Babies (4-12 months): 12-16 hours a day (including naps) Children (1-2 years): 11-14 hours a day (including naps) Children (3-5 years): 10-13 hours a day (including naps) Children (6-12 years): 9-12 hours a day Teens (13-18 years): 8-10 hours a day Adults (18 years and older): 7-9 hours a day During puberty, teenagers' biological clocks shift. They tend to fall asleep later and wake up later, which can conflict with the early school start times. This is one reason many teenagers don't get enough sleep. Some people think adults need less sleep as they age, but there is no evidence to support this."
+   },
+   {
+    "site": "MedlinePlus (US National Library of Medicine)",
+    "title": "Healthy Sleep",
+    "url": "https://medlineplus.gov/healthysleep.html",
+    "date": "",
+    "text": "However, older adults often get less sleep or spend less time in the deep, restful stages of sleep. They also wake up more easily. It's not just the number of hours of sleep you get that matters. The quality of the sleep you get is also important. People whose sleep is frequently interrupted might not get enough of certain stages of sleep. If you are wondering whether you are getting enough sleep, including quality sleep, ask yourself: Do I have trouble getting up in the morning? Do I have trouble focusing during the day? Do I doze off during the day? If you answered yes to any of these questions, you may need to improve your sleep habits."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Sleep",
+    "url": "https://en.wikipedia.org/wiki/Sleep",
+    "date": "2026-12-30",
+    "text": "There is a greater amount of deep sleep (stage N3) earlier in the night, while the proportion of REM sleep increases in the two cycles just before natural awakening. Awakening can mean the end of sleep, or simply a moment to survey the environment and readjust body position before falling back asleep. Sleepers typically awaken soon after the end of a REM phase or sometimes in the middle of REM. Internal circadian indicators, along with a successful reduction of homeostatic sleep need, typically bring about awakening and the end of the sleep cycle."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Delayed sleep phase disorder",
+    "url": "https://en.wikipedia.org/wiki/Delayed_sleep_phase_disorder",
+    "date": "2026-12-29",
+    "text": "Affected people often report that while they do not get to sleep until the early morning, they do fall asleep around the same time every day. Unless they have another sleep disorder such as sleep apnea in addition to DSPD, patients can sleep well and have a normal need for sleep, but find it very difficult to get up in time for a typical school or work day. If allowed to follow their own schedules, e.g. to 1 p.m., their sleep improves and they may not experience excessive daytime sleepiness. Attempting to live on daytime society's schedule with DSPD has been compared to constantly living with jet lag; DSPD has been called \"social jet lag\"."
+   }
+  ],
+  "raw": "Adults aged 18 and older should aim for 7 to 9 hours of sleep per day [3].\nThe quality of sleep is also important, as frequent interruptions can affect certain sleep stages [4].\nThere is no evidence to support the idea that adults need less sleep as they age [3]."
+ },
+ {
+  "q": "symptoms of vitamin D deficiency",
+  "prompt": "QUESTION: symptoms of vitamin D deficiency\nSOURCES:\n[1] Vitamin D Deficiency: What is vitamin D deficiency? Vitamin D deficiency means that your body is not getting enough vitamin D to stay healthy. Why do I need vitamin D and how do I get it? Vitamin D helps your body absorb calcium. Calcium is one of the main building blocks of bone. Vitamin D also has a role in your nervous, muscle, and immune systems. You can get vitamin D in three ways: through your skin, from your diet, and from supplements. Your body forms vitamin D naturally after exposure to sunlight. But too much sun exposure can lead to skin aging and skin cancer, so many people try to get their vitamin D from other sources. How much vitamin D do I need?\n[2] Impact of Vitamin D Supplementation on Cognition in Adults With Mild to Moderate Vitamin D Deficiency: Outcomes From the VitaMIND Randomized Controlled Trial.: Objectives Preserved cognitive health with ageing is a public health imperative. Vitamin D deficiency is associated with poor cognition, but it is unclear whether supplementation would provide benefit, particularly in individuals with mild/moderate deficiencies which do not have other clinical risks. The objective of this study was to establish the impact of daily vitamin D supplementation on cognition in older adults with mild to moderate vitamin D deficiency. Design Two-arm, parallel, 24-month randomized controlled trial, with vitamin D supplementation compared with a placebo.\n[3] Impact of Vitamin D supplementation on cognition in adults with mild to moderate vitamin D deficiency: Outcomes from the VitaMIND randomised controlled trial: Background Preserved cognitive health with ageing is a public health imperative. Vitamin D deficiency is associated with poor cognition, but it is unclear whether supplementation would provide benefit, particularly in individuals with mild/moderate deficiencies which do not have other clinical risks. The objective of this study was to establish the impact of daily vitamin D supplementation on cognition in older adults with mild to moderate vitamin D deficiency. Methods and Findings Two-arm parallel 24-month randomised controlled trial, with Vitamin D supplementation compared with a placebo.\n[4] Vitamin D Deficiency: The amount of vitamin D you need each day depends on your age. The recommended amounts, in international units (IU), are: Birth to 12 months: 400 IU Children 1-13 years: 600 IU Teens 14-18 years: 600 IU Adults 19-70 years: 600 IU Adults 71 years and older: 800 IU Pregnant and breastfeeding women: 600 IU People at high risk of vitamin D deficiency may need more. Check with your health care provider about how much you need. What causes vitamin D deficiency?\n[5] Impact of Vitamin D Supplementation on Cognition in Adults With Mild to Moderate Vitamin D Deficiency: Outcomes From the VitaMIND Randomized Controlled Trial.: Setting and participants This was a remote trial, completed from home involving 620 adults, aged \u2265 50 years, with mild to moderate vitamin D deficiency and early cognitive impairment. Methods The primary outcome was executive function measured through Trail Making Test Part B and other secondary measures of cognition, function, and well-being. Results Vitamin D supplementation conferred no significant benefit to executive function compared with placebo at follow-up on the primary outcome (between-group difference, 5770; 95% CI, -2189 to 13,730) or cognition, function, or well-being.\n[6] Impact of Vitamin D supplementation on cognition in adults with mild to moderate vitamin D deficiency: Outcomes from the VitaMIND randomised controlled trial: This was a remote trial, completed from home involving 620 adults 50 years or older with mild to moderate vitamin D deficiency and early cognitive impairment. The primary outcome was executive function measured through Trail making B and other secondary measures of cognition, function and wellbeing. Vitamin D supplementation conferred no significant benefit to executive function compared to placebo at follow-up on the primary outcome (between-group difference: 5770, 95% CI: -2189 to 13730) or cognition, function, or wellbeing.",
+  "p": [
+   {
+    "site": "MedlinePlus (US National Library of Medicine)",
+    "title": "Vitamin D Deficiency",
+    "url": "https://medlineplus.gov/vitaminddeficiency.html",
+    "date": "",
+    "text": "What is vitamin D deficiency? Vitamin D deficiency means that your body is not getting enough vitamin D to stay healthy. Why do I need vitamin D and how do I get it? Vitamin D helps your body absorb calcium. Calcium is one of the main building blocks of bone. Vitamin D also has a role in your nervous, muscle, and immune systems. You can get vitamin D in three ways: through your skin, from your diet, and from supplements. Your body forms vitamin D naturally after exposure to sunlight. But too much sun exposure can lead to skin aging and skin cancer, so many people try to get their vitamin D from other sources. How much vitamin D do I need?"
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Impact of Vitamin D Supplementation on Cognition in Adults With Mild to Moderate Vitamin D Deficiency: Outcomes From the VitaMIND Randomized Controlled Trial.",
+    "url": "https://europepmc.org/article/MED/40480279",
+    "date": "2025",
+    "text": "Objectives Preserved cognitive health with ageing is a public health imperative. Vitamin D deficiency is associated with poor cognition, but it is unclear whether supplementation would provide benefit, particularly in individuals with mild/moderate deficiencies which do not have other clinical risks. The objective of this study was to establish the impact of daily vitamin D supplementation on cognition in older adults with mild to moderate vitamin D deficiency. Design Two-arm, parallel, 24-month randomized controlled trial, with vitamin D supplementation compared with a placebo."
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Impact of Vitamin D supplementation on cognition in adults with mild to moderate vitamin D deficiency: Outcomes from the VitaMIND randomised controlled trial",
+    "url": "https://europepmc.org/article/PPR/PPR944668",
+    "date": "2024",
+    "text": "Background Preserved cognitive health with ageing is a public health imperative. Vitamin D deficiency is associated with poor cognition, but it is unclear whether supplementation would provide benefit, particularly in individuals with mild/moderate deficiencies which do not have other clinical risks. The objective of this study was to establish the impact of daily vitamin D supplementation on cognition in older adults with mild to moderate vitamin D deficiency. Methods and Findings Two-arm parallel 24-month randomised controlled trial, with Vitamin D supplementation compared with a placebo."
+   },
+   {
+    "site": "MedlinePlus (US National Library of Medicine)",
+    "title": "Vitamin D Deficiency",
+    "url": "https://medlineplus.gov/vitaminddeficiency.html",
+    "date": "",
+    "text": "The amount of vitamin D you need each day depends on your age. The recommended amounts, in international units (IU), are: Birth to 12 months: 400 IU Children 1-13 years: 600 IU Teens 14-18 years: 600 IU Adults 19-70 years: 600 IU Adults 71 years and older: 800 IU Pregnant and breastfeeding women: 600 IU People at high risk of vitamin D deficiency may need more. Check with your health care provider about how much you need. What causes vitamin D deficiency?"
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Impact of Vitamin D Supplementation on Cognition in Adults With Mild to Moderate Vitamin D Deficiency: Outcomes From the VitaMIND Randomized Controlled Trial.",
+    "url": "https://europepmc.org/article/MED/40480279",
+    "date": "2025",
+    "text": "Setting and participants This was a remote trial, completed from home involving 620 adults, aged \u2265 50 years, with mild to moderate vitamin D deficiency and early cognitive impairment. Methods The primary outcome was executive function measured through Trail Making Test Part B and other secondary measures of cognition, function, and well-being. Results Vitamin D supplementation conferred no significant benefit to executive function compared with placebo at follow-up on the primary outcome (between-group difference, 5770; 95% CI, -2189 to 13,730) or cognition, function, or well-being."
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Impact of Vitamin D supplementation on cognition in adults with mild to moderate vitamin D deficiency: Outcomes from the VitaMIND randomised controlled trial",
+    "url": "https://europepmc.org/article/PPR/PPR944668",
+    "date": "2024",
+    "text": "This was a remote trial, completed from home involving 620 adults 50 years or older with mild to moderate vitamin D deficiency and early cognitive impairment. The primary outcome was executive function measured through Trail making B and other secondary measures of cognition, function and wellbeing. Vitamin D supplementation conferred no significant benefit to executive function compared to placebo at follow-up on the primary outcome (between-group difference: 5770, 95% CI: -2189 to 13730) or cognition, function, or wellbeing."
+   }
+  ],
+  "raw": "Vitamin D deficiency is when the body does not get enough vitamin D to stay healthy [1]. Vitamin D helps the body absorb calcium, which is important for bone building [1]. Vitamin D also plays a role in the nervous, muscle, and immune systems [1]."
+ },
+ {
+  "q": "does blue light affect sleep",
+  "prompt": "QUESTION: does blue light affect sleep\nSOURCES:\n[1] Effects of Blue-Light-Filtering Glasses on Visual Functions and Sleep Stages.: Exposure to short-wavelength blue light can affect circadian physiology and sleep, and blue-light-filtering (BLF) glasses have been proposed as a countermeasure. This study evaluated whether BLF glasses affected sleep outcomes, visual performance, or participant-reported satisfaction relative to standard CR-39 lenses and a no-lens condition. Twenty-five healthy adults aged 18-34 years completed a three-month study in which the order of the BLF, CR-39, and no-lens conditions was counterbalanced across participants.\n[2] Rise and shine: Morning blue light exposure, sleep, and work.: In contrast to prior research demonstrating that blue light filtering glasses worn at night improve employee sleep and work outcomes, we build from circadian theory to examine whether morning blue light exposure may provide complementary benefits. A within-person field experiment prompted 182 full-time employees to wear blue light emitting glasses for 30 min each morning over two work weeks. Participants were randomly assigned to a treatment-first or control-first condition, with glasses programmed to emit either 100% (treatment) or 1% (control) blue light intensity.\n[3] Sleep-related neuronal alterations induced by blue light exposure from digital screens-mechanisms, consequences and therapeutic perspectives.: The widespread use of digital devices has resulted in unprecedented exposure to artificial blue light at night, disrupting circadian physiology and neuronal homeostasis. Blue light emitted from smartphones, tablets, and other self-luminous screens primarily falls within the 445-455\u2009nm wavelength range and strongly activates melanopsin-containing intrinsically photosensitive retinal ganglion cells. These specialized photoreceptors transmit photic signals to the suprachiasmatic nucleus, suppressing melatonin secretion, delaying circadian phase, and disrupting sleep architecture.\n[4] Effects of Blue-Light-Filtering Glasses on Visual Functions and Sleep Stages.: REM sleep was significantly longer under both lens conditions relative to no lens (F(2, 184.8) = 3.63, p = 0.028; BLF: +10.9 min, p = 0.024; CR-39: +13.4 min, p = 0.012), with no difference between lens types, suggesting a general effect of lens wearing rather than a specific blue-light filtering effect. Monocular and binocular contrast sensitivity remained unchanged across conditions (all p \u2265 0.307), and no questionnaire item differed significantly between BLF and CR-39 lenses (all p \u2265 0.182).\n[5] Rise and shine: Morning blue light exposure, sleep, and work.: Results showed that morning blue light exposure improved sleep outcomes later that night, which enhanced next-day alertness, reduced depletion, and ultimately improved outcomes at work. Exploratory moderation analyses showed that employees with preexisting sleep problems and younger employees experienced greater benefits from blue light exposure in the morning, translating to meaningful improvements in work outcomes. This study provides evidence for a comprehensive 24-hr approach to light-dependent circadian regulation in workplace contexts.\n[6] Sleep-related neuronal alterations induced by blue light exposure from digital screens-mechanisms, consequences and therapeutic perspectives.: Chronic nocturnal blue-light exposure alters both non-rapid eye movement and rapid eye movement sleep, promotes neuronal hyperarousal, and impairs restorative slow-wave activity. At the molecular level, blue light exposure induces oxidative stress, mitochondrial dysfunction, neurotransmitter imbalance, neuroinflammation, and dysregulation of circadian clock genes. These alterations contribute to synaptic instability, hippocampal dysfunction, reduced brain-derived neurotrophic factor expression, and impaired memory consolidation.",
+  "p": [
+   {
+    "site": "Study, Europe PMC",
+    "title": "Effects of Blue-Light-Filtering Glasses on Visual Functions and Sleep Stages.",
+    "url": "https://europepmc.org/article/MED/43239399",
+    "date": "2026",
+    "text": "Exposure to short-wavelength blue light can affect circadian physiology and sleep, and blue-light-filtering (BLF) glasses have been proposed as a countermeasure. This study evaluated whether BLF glasses affected sleep outcomes, visual performance, or participant-reported satisfaction relative to standard CR-39 lenses and a no-lens condition. Twenty-five healthy adults aged 18-34 years completed a three-month study in which the order of the BLF, CR-39, and no-lens conditions was counterbalanced across participants."
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Rise and shine: Morning blue light exposure, sleep, and work.",
+    "url": "https://europepmc.org/article/MED/42691259",
+    "date": "2026",
+    "text": "In contrast to prior research demonstrating that blue light filtering glasses worn at night improve employee sleep and work outcomes, we build from circadian theory to examine whether morning blue light exposure may provide complementary benefits. A within-person field experiment prompted 182 full-time employees to wear blue light emitting glasses for 30 min each morning over two work weeks. Participants were randomly assigned to a treatment-first or control-first condition, with glasses programmed to emit either 100% (treatment) or 1% (control) blue light intensity."
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Sleep-related neuronal alterations induced by blue light exposure from digital screens-mechanisms, consequences and therapeutic perspectives.",
+    "url": "https://europepmc.org/article/MED/43146159",
+    "date": "2026",
+    "text": "The widespread use of digital devices has resulted in unprecedented exposure to artificial blue light at night, disrupting circadian physiology and neuronal homeostasis. Blue light emitted from smartphones, tablets, and other self-luminous screens primarily falls within the 445-455\u2009nm wavelength range and strongly activates melanopsin-containing intrinsically photosensitive retinal ganglion cells. These specialized photoreceptors transmit photic signals to the suprachiasmatic nucleus, suppressing melatonin secretion, delaying circadian phase, and disrupting sleep architecture."
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Effects of Blue-Light-Filtering Glasses on Visual Functions and Sleep Stages.",
+    "url": "https://europepmc.org/article/MED/43239399",
+    "date": "2026",
+    "text": "REM sleep was significantly longer under both lens conditions relative to no lens (F(2, 184.8) = 3.63, p = 0.028; BLF: +10.9 min, p = 0.024; CR-39: +13.4 min, p = 0.012), with no difference between lens types, suggesting a general effect of lens wearing rather than a specific blue-light filtering effect. Monocular and binocular contrast sensitivity remained unchanged across conditions (all p \u2265 0.307), and no questionnaire item differed significantly between BLF and CR-39 lenses (all p \u2265 0.182)."
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Rise and shine: Morning blue light exposure, sleep, and work.",
+    "url": "https://europepmc.org/article/MED/42691259",
+    "date": "2026",
+    "text": "Results showed that morning blue light exposure improved sleep outcomes later that night, which enhanced next-day alertness, reduced depletion, and ultimately improved outcomes at work. Exploratory moderation analyses showed that employees with preexisting sleep problems and younger employees experienced greater benefits from blue light exposure in the morning, translating to meaningful improvements in work outcomes. This study provides evidence for a comprehensive 24-hr approach to light-dependent circadian regulation in workplace contexts."
+   },
+   {
+    "site": "Study, Europe PMC",
+    "title": "Sleep-related neuronal alterations induced by blue light exposure from digital screens-mechanisms, consequences and therapeutic perspectives.",
+    "url": "https://europepmc.org/article/MED/43146159",
+    "date": "2026",
+    "text": "Chronic nocturnal blue-light exposure alters both non-rapid eye movement and rapid eye movement sleep, promotes neuronal hyperarousal, and impairs restorative slow-wave activity. At the molecular level, blue light exposure induces oxidative stress, mitochondrial dysfunction, neurotransmitter imbalance, neuroinflammation, and dysregulation of circadian clock genes. These alterations contribute to synaptic instability, hippocampal dysfunction, reduced brain-derived neurotrophic factor expression, and impaired memory consolidation."
+   }
+  ],
+  "raw": "Blue light exposure can affect circadian physiology and sleep [1].\nBlue light emitted from digital screens suppresses melatonin secretion and delays the circadian phase [3].\nChronic nocturnal blue-light exposure alters non-rapid eye movement and rapid eye movement sleep and impairs restorative slow-wave activity [6].\nBlue light exposure from digital screens induces oxidative stress, mitochondrial dysfunction, and neuroinflammation [6]."
+ },
+ {
+  "q": "goods and services tax in India for freelancers",
+  "prompt": "QUESTION: goods and services tax in India for freelancers\nSOURCES:\n[1] Value-added tax: Hungary's standard VAT rate is 27%, the highest in the European Union. Lower rates of 18%, 5%, and 0% apply to certain goods and services. VAT was introduced on 1 April 2005. Of the then 28 states, eight did not immediately introduce VAT. Tamil Nadu introduced VAT on 1 January 2007. Under the BJP government, it was replaced by a national Goods and Services Tax (GST) according to the One Hundred and First Amendment of the Constitution of India.\n[2] Value-added tax: A value-added tax (VAT), goods and services tax (GST), or general consumption tax (GCT) is a consumption tax that is levied on the value added at each stage of a product's production and distribution. VAT is similar to, and is often compared with, a sales tax. VAT is an indirect tax because individuals do not pay it directly to the government; instead, suppliers act as intermediaries by collecting the tax from customers at the point of sale and remitting it to the government. Specific goods and services are typically exempted in various jurisdictions.\n[3] Freelancer: According to the 2012 Freelance Industry Report compiled primarily about North America freelancing, nearly half of freelancers do writing work, with 18% of freelancers listing writing as a primary skill, 10% editing/copy-editing, and 10% as copywriting. 20% of freelancers listed their primary skills as design. Next on the list was translating (8%), web development (5.5%), and marketing (4%). In 2018, freelancing was projected to grow to $20\u2013$30 billion in the next 5\u20137 years in India, and the freelancers in the US will comprise 40% (approx.) of the workforce at the projected growth rate from the same time.\n[4] Freelancer: While most freelancers have at least ten years of experience prior to working independently, experienced freelancers do not always earn an income equal to that of full-time employment. Feedback from members suggests that web portals such as Freelancer.com tend to attract low-paying clients that, although demanding very high standards, pay ~$10 per hour or less. Low-cost suppliers frequently offer to work at rates as low as $1\u2013$2 per hour. Because most projects require bidding, professionals will not bid because they refuse to work at such rates. This has the effect of reducing the overall quality of the services provided.",
+  "p": [
+   {
+    "site": "Wikipedia",
+    "title": "Value-added tax",
+    "url": "https://en.wikipedia.org/wiki/Value-added_tax",
+    "date": "2026-12-30",
+    "text": "Hungary's standard VAT rate is 27%, the highest in the European Union. Lower rates of 18%, 5%, and 0% apply to certain goods and services. VAT was introduced on 1 April 2005. Of the then 28 states, eight did not immediately introduce VAT. Tamil Nadu introduced VAT on 1 January 2007. Under the BJP government, it was replaced by a national Goods and Services Tax (GST) according to the One Hundred and First Amendment of the Constitution of India."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Value-added tax",
+    "url": "https://en.wikipedia.org/wiki/Value-added_tax",
+    "date": "2026-12-30",
+    "text": "A value-added tax (VAT), goods and services tax (GST), or general consumption tax (GCT) is a consumption tax that is levied on the value added at each stage of a product's production and distribution. VAT is similar to, and is often compared with, a sales tax. VAT is an indirect tax because individuals do not pay it directly to the government; instead, suppliers act as intermediaries by collecting the tax from customers at the point of sale and remitting it to the government. Specific goods and services are typically exempted in various jurisdictions."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Freelancer",
+    "url": "https://en.wikipedia.org/wiki/Freelancer",
+    "date": "2026-12-26",
+    "text": "According to the 2012 Freelance Industry Report compiled primarily about North America freelancing, nearly half of freelancers do writing work, with 18% of freelancers listing writing as a primary skill, 10% editing/copy-editing, and 10% as copywriting. 20% of freelancers listed their primary skills as design. Next on the list was translating (8%), web development (5.5%), and marketing (4%). In 2018, freelancing was projected to grow to $20\u2013$30 billion in the next 5\u20137 years in India, and the freelancers in the US will comprise 40% (approx.) of the workforce at the projected growth rate from the same time."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Freelancer",
+    "url": "https://en.wikipedia.org/wiki/Freelancer",
+    "date": "2026-12-26",
+    "text": "While most freelancers have at least ten years of experience prior to working independently, experienced freelancers do not always earn an income equal to that of full-time employment. Feedback from members suggests that web portals such as Freelancer.com tend to attract low-paying clients that, although demanding very high standards, pay ~$10 per hour or less. Low-cost suppliers frequently offer to work at rates as low as $1\u2013$2 per hour. Because most projects require bidding, professionals will not bid because they refuse to work at such rates. This has the effect of reducing the overall quality of the services provided."
+   }
+  ],
+  "raw": "The Goods and Services Tax (GST) is a consumption tax levied on the value added at each stage of production and distribution [2].\nTamil Nadu introduced VAT on 1 January 2007, which was later replaced by the national GST under the One Hundred and First Amendment of the Constitution of India [1].\nThe sources do not specify the tax details for freelancers in India.\nNOT FOUND"
+ },
+ {
+  "q": "what is copyright in photographs",
+  "prompt": "QUESTION: what is copyright in photographs\nSOURCES:\n[1] Copyright expiration in Australia: When the author of a literary, dramatic or musical work (other than a computer program or a photograph) is known, copyright expires 50 years after the calendar year in which the author died. Photographs taken before 1955 are now in the public domain. Photographs taken since 1955 will not be in the public domain until 1 January 2026 at the earliest, unless under crown copyright which expires 50 years after first publication. Any photo, published or unpublished, anonymous or attributed, taken before 1 January 1955 is out of copyright and in the public domain.\n[2] Copyright expiration in Australia: The Australian Copyright Council is quite specific and unambiguous in regard to copyright law on photographs taken prior to 1 January 1955: \"If photographs were taken prior to 1 January 1955, copyright has now expired.\" \"The duration of copyright in photographs has changed significantly as a result of Australia implementing its obligations under the Australia-US Free Trade Agreement (AUSFTA). New rules have been introduced to determine the duration of photographs that were still protected by copyright on 1 January 2005 or that were taken after that date. These rules came into effect on 1 January 2005:",
+  "p": [
+   {
+    "site": "Wikipedia",
+    "title": "Copyright expiration in Australia",
+    "url": "https://en.wikipedia.org/wiki/Copyright_expiration_in_Australia",
+    "date": "2026-11-25",
+    "text": "When the author of a literary, dramatic or musical work (other than a computer program or a photograph) is known, copyright expires 50 years after the calendar year in which the author died. Photographs taken before 1955 are now in the public domain. Photographs taken since 1955 will not be in the public domain until 1 January 2026 at the earliest, unless under crown copyright which expires 50 years after first publication. Any photo, published or unpublished, anonymous or attributed, taken before 1 January 1955 is out of copyright and in the public domain."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Copyright expiration in Australia",
+    "url": "https://en.wikipedia.org/wiki/Copyright_expiration_in_Australia",
+    "date": "2026-11-25",
+    "text": "The Australian Copyright Council is quite specific and unambiguous in regard to copyright law on photographs taken prior to 1 January 1955: \"If photographs were taken prior to 1 January 1955, copyright has now expired.\" \"The duration of copyright in photographs has changed significantly as a result of Australia implementing its obligations under the Australia-US Free Trade Agreement (AUSFTA). New rules have been introduced to determine the duration of photographs that were still protected by copyright on 1 January 2005 or that were taken after that date. These rules came into effect on 1 January 2005:"
+   }
+  ],
+  "raw": "Copyright for photographs expires 50 years after the author's death for literary, dramatic, or musical works, but photographs taken before 1955 are in the public domain [1]. Photographs taken since 1955 will not be in the public domain until 1 January 2026 at the earliest, unless under crown copyright [1]. Any photo taken before 1 January 1955 is out of copyright and in the public domain [1]."
+ },
+ {
+  "q": "who invented the telephone",
+  "prompt": "QUESTION: who invented the telephone\nSOURCES:\n[1] Telephone: Huth proposed an alternative to the optical telegraph of Claude Chappe in which the operators in the signaling towers would shout to each other by means of what he called \"speaking tubes\", but would now be called giant megaphones. A communication device for sailing vessels, called telephone, was invented by Captain John Taylor in 1844. This instrument used four air horns to communicate with vessels in foggy weather. Johann Philipp Reis used the term in reference to his invention, commonly known as the Reis telephone, in c. His device appears to be the first device based on the conversion of sound into electrical impulses.\n[2] The Telephone Cases: Who Invented the Telephone?: Lawyers, Patents, and the Judgments of History, Technology and Culture, Vol. 854\u2013878, DOI: 10.1353/tech.2010.0038. Text of The Telephone Cases, 126 U.S. 1 (1888) is available from: CourtListener  Justia  Library of Congress  OpenJurist Reproducing sounds on extra galvanic way [cited March 26, 2006]. Available Litigation Series \u2013 Telephone Interferences: Edison Exhibits contained within: Legat, Wilhelm von (1862) Litigation Series \u2013 Telephone Interferences: Edison Exhibits, which covers: (Reis, Philip) Telephone; Sound and Acoustics; Thomas Edison National Historical Park, [TI2459; TAEM 11:635].\n[3] The Telephone Cases: The Edison National Historical Park (ENHP) archives has seven bound volumes and one pamphlet of Patent Office proceedings relating to conflicting claims over who invented the telephone. Four of these volumes contain the record of a group of interferences entitled Cases A through L and Case No. The disputant parties were Thomas Edison, Alexander Graham Bell, Elisha Gray, A. Irwin, and Francis Blake, Jr. Although Edison's preliminary statements were filed in September 1878, testimony was not taken until 1880. This record was printed in 1881.\n[4] Telephone: A telephone, commonly shortened to phone, is a telecommunications device that enables two or more users to conduct a conversation when they are too far apart to be easily heard directly. A telephone converts sound, typically and most efficiently the human voice, into electronic signals that are transmitted via cables and other communication channels to another telephone which reproduces the sound to the receiving user. The term is derived from Ancient Greek: \u03c4\u1fc6\u03bb\u03b5, romanized: t\u0113le, lit.\u2009'far' and \u03c6\u03c9\u03bd\u03ae (ph\u014dn\u0113, voice), together meaning distant voice.\n[5] Alexander Graham Bell: Bell and his assistant Charles Sumner Tainter jointly invented a wireless telephone, named a photophone, which allowed for the transmission of both sounds and normal human conversations on a beam of light. Both men later became full associates in the Volta Laboratory Association. On June 21, 1880, Bell's assistant transmitted a wireless voice telephone message a considerable distance, from the roof of the Franklin School in Washington, D.C., to Bell at the window of his laboratory, some 700 feet (213 m) away, 19 years before the first voice radio transmissions.\n[6] Alexander Graham Bell: The laboratory was also the site where he and his associate invented his \"proudest achievement\", \"the photophone\", the \"optical telephone\" which presaged fibre optical telecommunications while the Volta Bureau would later evolve into the Alexander Graham Bell Association for the Deaf and Hard of Hearing (the AG Bell), a centre for the research and pedagogy of deafness. In partnership with Gardiner Greene Hubbard, Bell helped establish the publication Science during the early 1880s.",
+  "p": [
+   {
+    "site": "Wikipedia",
+    "title": "Telephone",
+    "url": "https://en.wikipedia.org/wiki/Telephone",
+    "date": "2026-12-30",
+    "text": "Huth proposed an alternative to the optical telegraph of Claude Chappe in which the operators in the signaling towers would shout to each other by means of what he called \"speaking tubes\", but would now be called giant megaphones. A communication device for sailing vessels, called telephone, was invented by Captain John Taylor in 1844. This instrument used four air horns to communicate with vessels in foggy weather. Johann Philipp Reis used the term in reference to his invention, commonly known as the Reis telephone, in c. His device appears to be the first device based on the conversion of sound into electrical impulses."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "The Telephone Cases",
+    "url": "https://en.wikipedia.org/wiki/The_Telephone_Cases",
+    "date": "2026-12-23",
+    "text": "Who Invented the Telephone?: Lawyers, Patents, and the Judgments of History, Technology and Culture, Vol. 854\u2013878, DOI: 10.1353/tech.2010.0038. Text of The Telephone Cases, 126 U.S. 1 (1888) is available from: CourtListener  Justia  Library of Congress  OpenJurist Reproducing sounds on extra galvanic way [cited March 26, 2006]. Available Litigation Series \u2013 Telephone Interferences: Edison Exhibits contained within: Legat, Wilhelm von (1862) Litigation Series \u2013 Telephone Interferences: Edison Exhibits, which covers: (Reis, Philip) Telephone; Sound and Acoustics; Thomas Edison National Historical Park, [TI2459; TAEM 11:635]."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "The Telephone Cases",
+    "url": "https://en.wikipedia.org/wiki/The_Telephone_Cases",
+    "date": "2026-12-23",
+    "text": "The Edison National Historical Park (ENHP) archives has seven bound volumes and one pamphlet of Patent Office proceedings relating to conflicting claims over who invented the telephone. Four of these volumes contain the record of a group of interferences entitled Cases A through L and Case No. The disputant parties were Thomas Edison, Alexander Graham Bell, Elisha Gray, A. Irwin, and Francis Blake, Jr. Although Edison's preliminary statements were filed in September 1878, testimony was not taken until 1880. This record was printed in 1881."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Telephone",
+    "url": "https://en.wikipedia.org/wiki/Telephone",
+    "date": "2026-12-30",
+    "text": "A telephone, commonly shortened to phone, is a telecommunications device that enables two or more users to conduct a conversation when they are too far apart to be easily heard directly. A telephone converts sound, typically and most efficiently the human voice, into electronic signals that are transmitted via cables and other communication channels to another telephone which reproduces the sound to the receiving user. The term is derived from Ancient Greek: \u03c4\u1fc6\u03bb\u03b5, romanized: t\u0113le, lit.\u2009'far' and \u03c6\u03c9\u03bd\u03ae (ph\u014dn\u0113, voice), together meaning distant voice."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Alexander Graham Bell",
+    "url": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+    "date": "2026-12-29",
+    "text": "Bell and his assistant Charles Sumner Tainter jointly invented a wireless telephone, named a photophone, which allowed for the transmission of both sounds and normal human conversations on a beam of light. Both men later became full associates in the Volta Laboratory Association. On June 21, 1880, Bell's assistant transmitted a wireless voice telephone message a considerable distance, from the roof of the Franklin School in Washington, D.C., to Bell at the window of his laboratory, some 700 feet (213 m) away, 19 years before the first voice radio transmissions."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "Alexander Graham Bell",
+    "url": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+    "date": "2026-12-29",
+    "text": "The laboratory was also the site where he and his associate invented his \"proudest achievement\", \"the photophone\", the \"optical telephone\" which presaged fibre optical telecommunications while the Volta Bureau would later evolve into the Alexander Graham Bell Association for the Deaf and Hard of Hearing (the AG Bell), a centre for the research and pedagogy of deafness. In partnership with Gardiner Greene Hubbard, Bell helped establish the publication Science during the early 1880s."
+   }
+  ],
+  "raw": "Alexander Graham Bell and Charles Sumner Tainter jointly invented a wireless telephone called a photophone [5].\nJohann Philipp Reis used the term in reference to his invention, known as the Reis telephone, which appears to be the first device based on converting sound into electrical impulses [1].\nThomas Edison, Alexander Graham Bell, Elisha Gray, A. Irwin, and Francis Blake, Jr. were disputant parties in records concerning who invented the telephone [3]."
+ },
+ {
+  "q": "how do YouTube creators earn money",
+  "prompt": "QUESTION: how do YouTube creators earn money\nSOURCES:\n[1] YouTube Shorts: YouTube Shorts is the short-form section of the American online video-sharing platform YouTube. YouTube Shorts are short form vertical videos that have a duration of up to three minutes, and has various features for user interaction. Videos were limited to 60 seconds prior to September 2024. Creators earn money based on the amount of views they receive, typically a few cents per 1000 views or through Google Ads.\n[2] YouTube Shorts: In September 2022, YouTube announced that Shorts would become part of the YouTube Partner Program starting in February 2023. The program allows eligible creators to receive a share of the ad revenue. Partnered YouTube channels can also use the 'members' and 'supers' features that allow users to pay a monthly subscription for the content or a one time donation respectively. YouTube Shorts creators receive a percentage of ad money earned on ads that play before and after their videos similar to YouTube. Creators on YouTube Shorts earn 45 percent of the ad money, while creators on YouTube earn 55 percent.\n[3] YouTuber: YouTubers can earn revenue from Google AdSense. Additionally, they can supplement their income through affiliate links, merchandising, and 3rd party memberships using platforms such as Patreon. Popular channels have garnered corporate sponsors, who pay to be included in the videos. In 2018, Walmart, Nordstrom, and others sought YouTube stars as influencers. In the early days of YouTube, there was no way to monetize videos on the platform. Much of the site's content was homemade and produced by hobbyists with no plans for making money on the site.\n[4] YouTuber: In December 2007, YouTube launched the Partner Program, which allows channels that meet certain metrics (currently 1000 subscribers and 4000 public watch hours in the past year) to run ads on their videos and earn money doing so. The Partner Program allowed for the first time YouTube personalities to make a living from the platform. During the 2010s, the ability for YouTubers to achieve wealth and fame due to success on the platform increased dramatically.",
+  "p": [
+   {
+    "site": "Wikipedia",
+    "title": "YouTube Shorts",
+    "url": "https://en.wikipedia.org/wiki/YouTube_Shorts",
+    "date": "2026-12-27",
+    "text": "YouTube Shorts is the short-form section of the American online video-sharing platform YouTube. YouTube Shorts are short form vertical videos that have a duration of up to three minutes, and has various features for user interaction. Videos were limited to 60 seconds prior to September 2024. Creators earn money based on the amount of views they receive, typically a few cents per 1000 views or through Google Ads."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "YouTube Shorts",
+    "url": "https://en.wikipedia.org/wiki/YouTube_Shorts",
+    "date": "2026-12-27",
+    "text": "In September 2022, YouTube announced that Shorts would become part of the YouTube Partner Program starting in February 2023. The program allows eligible creators to receive a share of the ad revenue. Partnered YouTube channels can also use the 'members' and 'supers' features that allow users to pay a monthly subscription for the content or a one time donation respectively. YouTube Shorts creators receive a percentage of ad money earned on ads that play before and after their videos similar to YouTube. Creators on YouTube Shorts earn 45 percent of the ad money, while creators on YouTube earn 55 percent."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "YouTuber",
+    "url": "https://en.wikipedia.org/wiki/YouTuber",
+    "date": "2026-12-30",
+    "text": "YouTubers can earn revenue from Google AdSense. Additionally, they can supplement their income through affiliate links, merchandising, and 3rd party memberships using platforms such as Patreon. Popular channels have garnered corporate sponsors, who pay to be included in the videos. In 2018, Walmart, Nordstrom, and others sought YouTube stars as influencers. In the early days of YouTube, there was no way to monetize videos on the platform. Much of the site's content was homemade and produced by hobbyists with no plans for making money on the site."
+   },
+   {
+    "site": "Wikipedia",
+    "title": "YouTuber",
+    "url": "https://en.wikipedia.org/wiki/YouTuber",
+    "date": "2026-12-30",
+    "text": "In December 2007, YouTube launched the Partner Program, which allows channels that meet certain metrics (currently 1000 subscribers and 4000 public watch hours in the past year) to run ads on their videos and earn money doing so. The Partner Program allowed for the first time YouTube personalities to make a living from the platform. During the 2010s, the ability for YouTubers to achieve wealth and fame due to success on the platform increased dramatically."
+   }
+  ],
+  "raw": "YouTube creators can earn money through views and Google Ads [1].\nCreators can also receive a share of ad revenue through the YouTube Partner Program [2].\nOther ways to earn include affiliate links, merchandising, and 3rd party memberships like Patreon [3].\nPopular channels can also get corporate sponsors who pay to be included in videos [3]."
+ }
+]

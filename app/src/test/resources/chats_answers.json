@@ -1,0 +1,66 @@
+[
+ {
+  "id": 301,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Send the banner tomorrow morning.\nDEADLINE: tomorrow morning\nURGENT: NO\nSUMMARY: Ravi asked about the banner; Me will send it tomorrow morning.",
+  "bad": []
+ },
+ {
+  "id": 302,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: None\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Asha asked for an invoice, and the freelancer sent it.",
+  "bad": []
+ },
+ {
+  "id": 303,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Send the reel tomorrow.\nDEADLINE: Repu sayantram lopu\nURGENT: NO\nSUMMARY: Kiran asked when the reel would be ready; Me said I would send it tomorrow.",
+  "bad": []
+ },
+ {
+  "id": 304,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Send the price list tomorrow.\nDEADLINE: kal\nURGENT: NO\nSUMMARY: Me asked for the price list; Vijay will send it tomorrow.",
+  "bad": [
+   "action"
+  ]
+ },
+ {
+  "id": 305,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Design an A3 poster by Saturday.\nDEADLINE: Saturday\nURGENT: YES\nSUMMARY: Meena asked for an A3 poster by Saturday.",
+  "bad": []
+ },
+ {
+  "id": 306,
+  "raw": "SPACE: PERSONAL\nACTION: NO\nTASK: None\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Suresh wished the freelancer a happy birthday.",
+  "bad": []
+ },
+ {
+  "id": 307,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: None\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Farah asked for 5 more videos this week, but the freelancer said they are full.",
+  "bad": []
+ },
+ {
+  "id": 308,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Send payment tonight as promised.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Pavan asked about payment; Me promised to send it tonight.",
+  "bad": [
+   "deadline"
+  ]
+ },
+ {
+  "id": 309,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Correct the old phone number and resend.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Rohit asked to fix an old phone number on the second page.",
+  "bad": []
+ },
+ {
+  "id": 310,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Join client meeting and bring drafts\nDEADLINE: Friday 3 pm\nURGENT: NO\nSUMMARY: Client meeting moved to Friday at 3 pm; freelancer will join with drafts.",
+  "bad": []
+ },
+ {
+  "id": 311,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Wait for the script to be sent tonight.\nDEADLINE: tonight\nURGENT: NO\nSUMMARY: Nisha will send the script tonight.",
+  "bad": []
+ },
+ {
+  "id": 312,
+  "raw": "SPACE: IGNORE\nACTION: NO\nTASK: Ask who sent the lottery prize message.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Someone offered a lottery prize for a Rs 500 fee.",
+  "bad": []
+ }
+]

@@ -1,0 +1,268 @@
+[
+ {
+  "id": 901,
+  "sender": "StarCinema",
+  "subject": "New Year at the movies",
+  "body": "Ring in 2027 with the biggest film of the year! In cinemas 1ST JANUARY 2027. Book your tickets now and grab the best seats.",
+  "bulk": true,
+  "want": "INFO",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 902,
+  "sender": "Hill Retreat Centre",
+  "subject": "Begin 2027 with stillness",
+  "body": "Start the year with inner peace. Special programme 1-7 January 2027. Plan your visit and stay with us. Limited seats.",
+  "bulk": false,
+  "want": "ASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 903,
+  "sender": "Creator Academy",
+  "subject": "Last chance: 50% off for a year",
+  "body": "Join the academy for a full year at 50% off. Learn how to get freelance clients. Offer ends tonight at 9:00 PM.",
+  "bulk": true,
+  "want": "INFO",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 904,
+  "sender": "National Bank Alerts",
+  "subject": "Transaction alert",
+  "body": "Rs 1,240.00 was spent on your card ending 4411 at BIG STORE on 30-12-2026 at 17:54. If you did not make this transaction, block your card at once from the app.",
+  "bulk": true,
+  "want": "ALERT",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 905,
+  "sender": "National Bank Cards",
+  "subject": "Your credit card statement",
+  "body": "Your credit card statement is ready. Total amount due Rs 8,450. Due date 04 January, 2027. Enjoy 20% off on dining with your card.",
+  "bulk": true,
+  "want": "ASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 906,
+  "sender": "MailBox Security",
+  "subject": "New sign-in on Windows",
+  "body": "We noticed a new sign-in to your account at 11:20 today. If this was not you, change your password in your account settings.",
+  "bulk": true,
+  "want": "ALERT",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 907,
+  "sender": "Upwork",
+  "subject": "Invitation to interview",
+  "body": "A client invited you to interview for a thumbnail project. Please reply within 2 days.",
+  "bulk": true,
+  "want": "ASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 908,
+  "sender": "City Water Board",
+  "subject": "Water bill",
+  "body": "Your water bill of Rs 560 is due on 6 January 2027. Pay online.",
+  "bulk": true,
+  "want": "ASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 909,
+  "sender": "WebHost",
+  "subject": "Domain renewal",
+  "body": "Your domain expires on 5 January 2027. Renew to keep your website. Save 10% off with a 2 year plan.",
+  "bulk": true,
+  "want": "ASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 910,
+  "sender": "ShopKart",
+  "subject": "New Year sale is live",
+  "body": "Up to 70% off on shoes and phones. Shop now. Sale ends 2 January.",
+  "bulk": true,
+  "want": "INFO",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 911,
+  "sender": "Kiran",
+  "subject": "Poster",
+  "body": "Hi, we are giving 50% off to our customers. Please design a poster for it and send me by 2 January.",
+  "bulk": false,
+  "want": "ASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 912,
+  "sender": "Meera",
+  "subject": "Invoice",
+  "body": "Your December invoice was due on 20 December and is now late. Please pay today.",
+  "bulk": false,
+  "want": "TASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 913,
+  "sender": "SkillHub",
+  "subject": "Your exam",
+  "body": "Your certificate exam is on 3 January 2027 at 10 am. Join now 15 minutes early.",
+  "bulk": true,
+  "want": "ASK",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 914,
+  "sender": "Editors Forum",
+  "subject": "Webinar on colour",
+  "body": "Register now for our free webinar on 5 January. Limited seats.",
+  "bulk": true,
+  "want": "INFO",
+  "kind": "look",
+  "space": [
+   "JOB",
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ }
+]

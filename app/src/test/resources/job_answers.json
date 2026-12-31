@@ -1,0 +1,56 @@
+[
+ {
+  "id": 801,
+  "raw": "SPACE: JOB\nACTION: YES\nTASK: Upload your medical certificate by Friday.\nDEADLINE: Friday\nURGENT: NO\nSUMMARY: HR needs your medical certificate for last week's leave.",
+  "bad": []
+ },
+ {
+  "id": 802,
+  "raw": "SPACE: JOB\nACTION: YES\nTASK: Send your team report before the review meeting.\nDEADLINE: tomorrow's review meeting\nURGENT: YES\nSUMMARY: Priya needs your team report before tomorrow's review meeting.",
+  "bad": []
+ },
+ {
+  "id": 803,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Check the employee portal for your payslip.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: November payslip is ready in the employee portal.",
+  "bad": [
+   "space"
+  ]
+ },
+ {
+  "id": 804,
+  "raw": "SPACE: JOB\nACTION: YES\nTASK: Confirm your new Saturday shift time.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Shift changed to 2 pm on Saturday; confirm attendance.",
+  "bad": []
+ },
+ {
+  "id": 805,
+  "raw": "SPACE: PERSONAL\nACTION: NO\nTASK: Note the office closure date.\nDEADLINE: 1 January\nURGENT: NO\nSUMMARY: Office closed on January 1st for the new year.",
+  "bad": [
+   "space"
+  ]
+ },
+ {
+  "id": 806,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Send your price for three website banners by Monday.\nDEADLINE: Monday\nURGENT: NO\nSUMMARY: Client needs three website banners for 6000 rupees by Monday.",
+  "bad": []
+ },
+ {
+  "id": 807,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Submit a proposal for the logo design job.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Client wants a logo designer for $100 fixed price.",
+  "bad": []
+ },
+ {
+  "id": 808,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Reply about sponsoring a reel in January.\nDEADLINE: January\nURGENT: NO\nSUMMARY: Travel Vlogs wants to sponsor one reel for 5000 rupees in January.",
+  "bad": []
+ },
+ {
+  "id": 809,
+  "raw": "SPACE: PERSONAL\nACTION: YES\nTASK: Come home for dinner on Sunday with sweets.\nDEADLINE: Sunday\nURGENT: NO\nSUMMARY: Amma invites you for dinner on Sunday and asks you to bring sweets.",
+  "bad": []
+ },
+ {
+  "id": 810,
+  "raw": "SPACE: JOB\nACTION: YES\nTASK: Apply for 25 new job openings in Hyderabad.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: 25 new job openings in Hyderabad matching your profile.",
+  "bad": []
+ }
+]

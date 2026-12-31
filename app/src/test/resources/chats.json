@@ -1,0 +1,190 @@
+[
+ {
+  "id": 301,
+  "sender": "Ravi",
+  "subject": "",
+  "body": "Ravi: Hi, is the banner ready?\nMe: Almost, I will send it tomorrow morning",
+  "space": [
+   "FREELANCE",
+   "CONTENT"
+  ],
+  "action": 1,
+  "deadline": "tomorrow",
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 302,
+  "sender": "Asha",
+  "subject": "",
+  "body": "Asha: Can you send the invoice?\nMe: Sent it to your mail just now\nAsha: Got it, thanks",
+  "space": [
+   "FREELANCE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 303,
+  "sender": "Kiran",
+  "subject": "",
+  "body": "Kiran: Anna reel eppudu istav?\nMe: Repu sayantram lopu pampista",
+  "space": [
+   "CONTENT",
+   "FREELANCE"
+  ],
+  "action": 1,
+  "deadline": "Repu",
+  "urgent": null,
+  "kind": "telugu",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 304,
+  "sender": "Vijay",
+  "subject": "",
+  "body": "Me: Bhai price list bhej do\nVijay: Haan kal bhej dunga",
+  "space": [
+   "FREELANCE",
+   "PERSONAL"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "hindi",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 305,
+  "sender": "Meena",
+  "subject": "",
+  "body": "Meena: Can you design a poster for our shop?\nMe: Yes, what size?\nMeena: A3. We need it by Saturday\nMe: Ok done",
+  "space": [
+   "FREELANCE"
+  ],
+  "action": 1,
+  "deadline": "Saturday",
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 306,
+  "sender": "Suresh",
+  "subject": "",
+  "body": "Suresh: Happy birthday bro!\nMe: Thank you so much",
+  "space": [
+   "PERSONAL"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 307,
+  "sender": "Farah",
+  "subject": "",
+  "body": "Farah: Can you edit 5 more videos this week?\nMe: Sorry, I am full this week. I cannot take it.",
+  "space": [
+   "CONTENT",
+   "FREELANCE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 308,
+  "sender": "Pavan",
+  "subject": "",
+  "body": "Pavan: Payment chesava?\nMe: Ledu, ee roju night chesta",
+  "space": [
+   "FREELANCE",
+   "PERSONAL"
+  ],
+  "action": 1,
+  "deadline": "ee roju",
+  "urgent": null,
+  "kind": "telugu",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 309,
+  "sender": "Rohit",
+  "subject": "",
+  "body": "Rohit: The second page still has the old phone number\nMe: Oh, I will correct it and share again",
+  "space": [
+   "FREELANCE"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 310,
+  "sender": "Design Team",
+  "subject": "",
+  "body": "Someone: Client meeting is moved to Friday 3 pm\nMe: Ok I will join and bring the drafts",
+  "space": [
+   "FREELANCE"
+  ],
+  "action": 1,
+  "deadline": "Friday",
+  "urgent": null,
+  "kind": "",
+  "bulk": true,
+  "chat": true
+ },
+ {
+  "id": 311,
+  "sender": "Nisha",
+  "subject": "",
+  "body": "Nisha: I will send the script tonight\nMe: Ok great",
+  "space": [
+   "CONTENT",
+   "FREELANCE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 312,
+  "sender": "Lucky Offer",
+  "subject": "",
+  "body": "Lucky Offer: You won a lottery prize! Pay Rs 500 processing fee to get it\nMe: Who is this?",
+  "space": [
+   "IGNORE",
+   "PERSONAL",
+   "FREELANCE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "scam",
+  "bulk": false,
+  "chat": true
+ }
+]

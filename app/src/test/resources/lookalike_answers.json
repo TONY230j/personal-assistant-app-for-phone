@@ -1,0 +1,74 @@
+[
+ {
+  "id": 901,
+  "raw": "SPACE: IGNORE\nACTION: NO\nTASK: Book movie tickets for the new film.\nDEADLINE: 1ST JANUARY 2027\nURGENT: NO\nSUMMARY: Movie release date is January 1, 2027. Book tickets now.",
+  "bad": []
+ },
+ {
+  "id": 902,
+  "raw": "SPACE: PERSONAL\nACTION: YES\nTASK: Plan your visit to the retreat centre now.\nDEADLINE: 1-7 January 2027\nURGENT: NO\nSUMMARY: Hill Retreat Centre has a special program from Jan 1-7, 2027.",
+  "bad": []
+ },
+ {
+  "id": 903,
+  "raw": "SPACE: FREELANCE, CONTENT\nACTION: YES\nTASK: Join the academy before tonight to save 50%\nDEADLINE: Offer ends tonight at 9:00 PM\nURGENT: YES\nSUMMARY: Get 50% off a year to learn freelance client acquisition.",
+  "bad": [
+   "space"
+  ]
+ },
+ {
+  "id": 904,
+  "raw": "SPACE: PERSONAL\nACTION: YES\nTASK: Check your card transaction immediately and block if needed.\nDEADLINE: 30-12-2026 at 17:54\nURGENT: NO\nSUMMARY: Rs 1,240 spent on 30-12-2026. Block card if unauthorized.",
+  "bad": []
+ },
+ {
+  "id": 905,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Pay your credit card bill by January 4th, 2027.\nDEADLINE: 04 January, 2027\nURGENT: NO\nSUMMARY: Credit card statement due Rs 8,450 on Jan 4, 2027.",
+  "bad": []
+ },
+ {
+  "id": 906,
+  "raw": "SPACE: PERSONAL\nACTION: YES\nTASK: Change your password immediately for security.\nDEADLINE: 11:20 today\nURGENT: YES\nSUMMARY: New sign-in detected; change password for security.",
+  "bad": []
+ },
+ {
+  "id": 907,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Reply to the client about the interview invitation.\nDEADLINE: within 2 days\nURGENT: NO\nSUMMARY: Client invited you to interview for a thumbnail project.",
+  "bad": []
+ },
+ {
+  "id": 908,
+  "raw": "SPACE: PERSONAL\nACTION: YES\nTASK: Pay your water bill online by the deadline.\nDEADLINE: 6 January 2027\nURGENT: NO\nSUMMARY: Water bill of Rs 560 due on January 6, 2027.",
+  "bad": []
+ },
+ {
+  "id": 909,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Renew your domain before January 5, 2027.\nDEADLINE: 5 January 2027\nURGENT: NO\nSUMMARY: Domain expires January 5, 2027. Renew now for a discount.",
+  "bad": []
+ },
+ {
+  "id": 910,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Shop for shoes and phones now.\nDEADLINE: 2 January\nURGENT: NO\nSUMMARY: ShopKart has a New Year sale with up to 70% off shoes and phones.",
+  "bad": []
+ },
+ {
+  "id": 911,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Design a poster for a 50% off sale.\nDEADLINE: 2 January\nURGENT: YES\nSUMMARY: Design a poster for a 50% off customer sale by January 2nd.",
+  "bad": []
+ },
+ {
+  "id": 912,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Pay the late December invoice today.\nDEADLINE: 20 December\nURGENT: YES\nSUMMARY: Meera's December invoice is late and needs payment today.",
+  "bad": []
+ },
+ {
+  "id": 913,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Join the certificate exam 15 minutes early.\nDEADLINE: 3 January 2027 at 10 am\nURGENT: NO\nSUMMARY: Certificate exam is on January 3, 2027, at 10 am.",
+  "bad": []
+ },
+ {
+  "id": 914,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Register for the free webinar on January 5th.\nDEADLINE: 5 January\nURGENT: YES\nSUMMARY: Register for a free webinar on January 5th.",
+  "bad": []
+ }
+]

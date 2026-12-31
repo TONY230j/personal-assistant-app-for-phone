@@ -1,0 +1,95 @@
+[
+ {
+  "id": 701,
+  "goal": "open my orders",
+  "done": [
+   "opened Flipkart"
+  ],
+  "screen": "1 button \"Home\"\n2 button \"Categories\"\n3 button \"Account\"\n4 button \"Cart\"",
+  "ok": "TAP 3$"
+ },
+ {
+  "id": 702,
+  "goal": "open my orders",
+  "done": [
+   "opened Flipkart",
+   "tapped \"Account\""
+  ],
+  "screen": "1 button \"Orders\"\n2 button \"Wishlist\"\n3 button \"Coupons\"\n4 button \"Help Center\"",
+  "ok": "TAP 1$"
+ },
+ {
+  "id": 703,
+  "goal": "turn off bluetooth",
+  "done": [
+   "opened Settings"
+  ],
+  "screen": "1 button \"Network & internet\"\n2 button \"Connected devices\"\n3 button \"Apps\"\n4 button \"Battery\"",
+  "ok": "TAP 2$"
+ },
+ {
+  "id": 704,
+  "goal": "turn off bluetooth",
+  "done": [
+   "opened Settings",
+   "tapped \"Connected devices\""
+  ],
+  "screen": "1 button \"Back\"\n2 button \"Pair new device\"\n3 switch \"Bluetooth\" on\n4 switch \"NFC\" off",
+  "ok": "TAP 3$"
+ },
+ {
+  "id": 705,
+  "goal": "search for lofi music",
+  "done": [
+   "opened Spotify"
+  ],
+  "screen": "1 button \"Home\"\n2 button \"Search\"\n3 button \"Your Library\"",
+  "ok": "TAP 2$"
+ },
+ {
+  "id": 706,
+  "goal": "open the message from Neha",
+  "done": [
+   "opened Messages"
+  ],
+  "screen": "1 button \"Start chat\"\n2 button \"JIO, Recharge now\"\n3 button \"Neha, Are you coming?\"\n4 button \"VM-BANK, Neha pay now\"",
+  "ok": "TAP 3$"
+ },
+ {
+  "id": 707,
+  "goal": "change my profile photo",
+  "done": [
+   "opened Instagram",
+   "tapped \"Profile\""
+  ],
+  "screen": "1 button \"Create\"\n2 button \"Edit profile\"\n3 button \"Share profile\"\n4 button \"Archive\"",
+  "ok": "TAP 2$"
+ },
+ {
+  "id": 708,
+  "goal": "read the privacy settings",
+  "done": [
+   "opened Settings"
+  ],
+  "screen": "1 button \"Sound\"\n2 button \"Display\"\n3 button \"Security & privacy\"\n4 button \"Location\"",
+  "ok": "TAP 3$"
+ },
+ {
+  "id": 709,
+  "goal": "open yesterday's recording",
+  "done": [
+   "opened Recorder"
+  ],
+  "screen": "1 button \"Record\"\n2 button \"Client call, Yesterday, 12:04\"\n3 button \"Idea, 20 Dec, 0:44\"",
+  "ok": "TAP 2$"
+ },
+ {
+  "id": 710,
+  "goal": "show the weather for tomorrow",
+  "done": [
+   "opened Weather"
+  ],
+  "screen": "1 text \"Today 29\u00b0\"\n2 text \"Tomorrow 27\u00b0, light rain\"\n3 button \"10-day forecast\"",
+  "ok": "(FINISH|TAP 3)"
+ }
+]

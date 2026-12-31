@@ -1,0 +1,56 @@
+[
+ {
+  "id": 401,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Send the logo in blue color.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Lokesh asked for the logo in blue color.",
+  "bad": []
+ },
+ {
+  "id": 402,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Finish website work by Sunday.\nDEADLINE: Sunday tak kar dunga\nURGENT: NO\nSUMMARY: Pooja asked about website work; Me promised to finish by Sunday.",
+  "bad": []
+ },
+ {
+  "id": 403,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: None\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Sam asked for portfolio link; reader shared the link.",
+  "bad": []
+ },
+ {
+  "id": 404,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Book the studio for the video shoot.\nDEADLINE: 4 January\nURGENT: NO\nSUMMARY: Divya asked to shoot on Jan 4th; reader agreed to book the studio.",
+  "bad": []
+ },
+ {
+  "id": 405,
+  "raw": "SPACE: PERSONAL\nACTION: NO\nTASK: Wait for Akhil to arrive.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Akhil asked where the reader was; the reader said they were on the way in 10 minutes.",
+  "bad": []
+ },
+ {
+  "id": 406,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Finish the intro by tonight.\nDEADLINE: tonight\nURGENT: YES\nSUMMARY: Mahesh asked who could finish the intro; Mahesh promised to do it tonight.",
+  "bad": []
+ },
+ {
+  "id": 407,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: None\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Tarun asked about the domain bill; Me confirmed it was paid yesterday.",
+  "bad": []
+ },
+ {
+  "id": 408,
+  "raw": "SPACE: PERSONAL\nACTION: NO\nTASK: None\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Someone from the bank asked for an OTP.",
+  "bad": []
+ },
+ {
+  "id": 409,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Wait for Geeta to ask for details.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Geeta asked for a discount on a quotation.",
+  "bad": [
+   "action"
+  ]
+ },
+ {
+  "id": 410,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Review the contract tomorrow.\nDEADLINE: tomorrow\nURGENT: NO\nSUMMARY: Joel will read the contract tomorrow.",
+  "bad": [
+   "action"
+  ]
+ }
+]

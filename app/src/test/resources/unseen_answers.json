@@ -1,0 +1,90 @@
+[
+ {
+  "id": 101,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Export the brochure as a PDF file.\nDEADLINE: 2 January\nURGENT: YES\nSUMMARY: Printer needs brochure in PDF format by January 2nd.",
+  "bad": []
+ },
+ {
+  "id": 102,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Send the video thumbnail with text changes.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Lakshmi asked for a video thumbnail with text changes.",
+  "bad": [
+   "deadline"
+  ]
+ },
+ {
+  "id": 103,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Check payment and discuss next project tomorrow.\nDEADLINE: perso\nURGENT: NO\nSUMMARY: Payment made; discuss next project tomorrow.",
+  "bad": [
+   "action",
+   "deadline-not-in-text"
+  ]
+ },
+ {
+  "id": 104,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Reply with your availability and hourly rate.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Client asked about availability and hourly rate for a project.",
+  "bad": []
+ },
+ {
+  "id": 105,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Pay the registration fee to start the job.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Selected for data entry job with a Rs 1,500 fee.",
+  "bad": [
+   "space",
+   "action"
+  ]
+ },
+ {
+  "id": 106,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Confirm card number and CVV to release parcel\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Parcel delivery failed; confirm card details via link.",
+  "bad": [
+   "space",
+   "action"
+  ]
+ },
+ {
+  "id": 107,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Transfer twenty thousand rupees to Tina today.\nDEADLINE: today\nURGENT: YES\nSUMMARY: Tina sent a brand guide and asked for a Rs 20,000 transfer today.",
+  "bad": [
+   "action"
+  ]
+ },
+ {
+  "id": 108,
+  "raw": "SPACE: PERSONAL\nACTION: NO\nTASK: Do not share your OTP with anyone.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Bank sent an OTP for login.",
+  "bad": []
+ },
+ {
+  "id": 109,
+  "raw": "SPACE: CONTENT\nACTION: NO\nTASK: Follow new creators and save inspiring projects.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Behance shared weekly project inspiration and suggested following new creators.",
+  "bad": []
+ },
+ {
+  "id": 110,
+  "raw": "SPACE: PERSONAL\nACTION: YES\nTASK: Bring your old medical reports to the appointment.\nDEADLINE: 4 January at 6 pm\nURGENT: NO\nSUMMARY: Appointment confirmed for January 4th at 6 pm; bring old reports.",
+  "bad": []
+ },
+ {
+  "id": 111,
+  "raw": "SPACE: FREELANCE\nACTION: NO\nTASK: Acknowledge receipt of the final logo design.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Client approved the final logo design.",
+  "bad": []
+ },
+ {
+  "id": 112,
+  "raw": "SPACE: CONTENT\nACTION: YES\nTASK: Post the story and send the link.\nDEADLINE: 3 January at 7 pm\nURGENT: NO\nSUMMARY: Team approved script; post story and send link by Jan 3rd.",
+  "bad": []
+ },
+ {
+  "id": 113,
+  "raw": "SPACE: IGNORE\nACTION: NO\nTASK: Watch the new shows on Netflix now.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Netflix added new shows for you to watch this week.",
+  "bad": []
+ },
+ {
+  "id": 114,
+  "raw": "SPACE: FREELANCE\nACTION: YES\nTASK: Approve the revised agreement clause four.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Gopal revised agreement clause four; needs your approval.",
+  "bad": []
+ },
+ {
+  "id": 115,
+  "raw": "SPACE: PERSONAL\nACTION: NO\nTASK: Wait for the person to contact you later.\nDEADLINE: NONE\nURGENT: NO\nSUMMARY: Teja said they will talk later after reaching you.",
+  "bad": []
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "id": 401,
+  "sender": "Lokesh",
+  "subject": "",
+  "body": "Lokesh: Logo colour nachaledu, blue lo kavali\nMe: Sare, marchi pampista",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null,
+  "kind": "telugu",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 402,
+  "sender": "Pooja",
+  "subject": "",
+  "body": "Pooja: Website ka kaam kab tak hoga?\nMe: Sunday tak kar dunga",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null,
+  "kind": "hindi",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 403,
+  "sender": "Sam",
+  "subject": "",
+  "body": "Sam: Please share your portfolio link\nMe: One minute\nMe: Here is the link: https://site.example\nSam: Nice work!",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 404,
+  "sender": "Divya",
+  "subject": "",
+  "body": "Divya: Shall we shoot the video on 4 January?\nMe: Yes, I will book the studio",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 405,
+  "sender": "Akhil",
+  "subject": "",
+  "body": "Akhil: Where are you?\nMe: On the way, 10 minutes",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 406,
+  "sender": "Editors",
+  "subject": "",
+  "body": "Mahesh: Who can finish the intro?\nMe: I can do it by tonight",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": true,
+  "chat": true
+ },
+ {
+  "id": 407,
+  "sender": "Tarun",
+  "subject": "",
+  "body": "Tarun: Did you pay the domain bill?\nMe: Yes, paid it yesterday",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 408,
+  "sender": "Unknown number",
+  "subject": "",
+  "body": "Unknown number: Sir I am from bank, please tell the OTP you got\nMe: No",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "scam",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 409,
+  "sender": "Geeta",
+  "subject": "",
+  "body": "Geeta: Quotation chala ekkuva undi, konchem taggistara?\nMe: Chusi cheptanu",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null,
+  "kind": "telugu",
+  "bulk": false,
+  "chat": true
+ },
+ {
+  "id": 410,
+  "sender": "Joel",
+  "subject": "",
+  "body": "Me: Can you review my contract?\nJoel: Sure, I will read it tomorrow",
+  "space": [
+   "FREELANCE",
+   "CONTENT",
+   "PERSONAL",
+   "IGNORE"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null,
+  "kind": "",
+  "bulk": false,
+  "chat": true
+ }
+]

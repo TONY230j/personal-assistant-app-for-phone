@@ -1,0 +1,135 @@
+[
+ {
+  "id": 801,
+  "kind": "job",
+  "sender": "HR Team <hr@brightsoft.in>",
+  "subject": "Leave request",
+  "body": "Hi, please upload your medical certificate for the leave you took last week by Friday. HR",
+  "space": [
+   "JOB"
+  ],
+  "action": 1,
+  "deadline": "Friday",
+  "urgent": null
+ },
+ {
+  "id": 802,
+  "kind": "job",
+  "sender": "Priya Manager <priya@brightsoft.in>",
+  "subject": "Monthly report",
+  "body": "Please send me your team report before tomorrow's review meeting in the office.",
+  "space": [
+   "JOB"
+  ],
+  "action": 1,
+  "deadline": "tomorrow",
+  "urgent": null
+ },
+ {
+  "id": 803,
+  "kind": "job",
+  "sender": "Payroll <payroll@brightsoft.in>",
+  "subject": "Payslip for November",
+  "body": "Your payslip for November is ready in the employee portal. No action is needed.",
+  "space": [
+   "JOB"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 804,
+  "kind": "job",
+  "sender": "Priya Manager <priya@brightsoft.in>",
+  "subject": "Shift change",
+  "body": "Your shift on Saturday is changed to 2 pm. Please confirm if you can come.",
+  "space": [
+   "JOB"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 805,
+  "kind": "job",
+  "sender": "Admin <admin@brightsoft.in>",
+  "subject": "Office closed",
+  "body": "The office will be closed on 1 January. Happy new year to all employees.",
+  "space": [
+   "JOB"
+  ],
+  "action": 0,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 806,
+  "kind": "job",
+  "sender": "Kiran <kiran@shopmart.in>",
+  "subject": "Website banner",
+  "body": "We need 3 banners for our shop website. Budget is 6000 rupees. Can you share your price by Monday?",
+  "space": [
+   "FREELANCE"
+  ],
+  "action": 1,
+  "deadline": "Monday",
+  "urgent": null
+ },
+ {
+  "id": 807,
+  "kind": "job",
+  "sender": "Upwork <donotreply@upwork.com>",
+  "subject": "New job matching your profile",
+  "body": "A client is looking for a logo designer. Fixed price 100 dollars. Submit a proposal.",
+  "space": [
+   "FREELANCE",
+   "IGNORE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 808,
+  "kind": "job",
+  "sender": "Travel Vlogs <team@travelvlogs.in>",
+  "subject": "Collab",
+  "body": "We liked your reels. Can we sponsor one reel in January for 5000 rupees? Please reply.",
+  "space": [
+   "CONTENT"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 809,
+  "kind": "job",
+  "sender": "Amma",
+  "subject": "",
+  "body": "Come home for dinner on Sunday. Bring sweets.",
+  "space": [
+   "PERSONAL"
+  ],
+  "action": 1,
+  "deadline": null,
+  "urgent": null
+ },
+ {
+  "id": 810,
+  "kind": "job",
+  "sender": "Naukri <jobs@naukri.com>",
+  "subject": "25 new jobs for you",
+  "body": "See 25 new jobs in Hyderabad that match your profile. Apply now.",
+  "space": [
+   "IGNORE",
+   "JOB",
+   "FREELANCE"
+  ],
+  "action": null,
+  "deadline": null,
+  "urgent": null
+ }
+]
