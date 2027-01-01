@@ -8,7 +8,7 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "com.dayassistant"
-        minSdk = 31; targetSdk = 36; versionCode = 16; versionName = "1.1.2"
+        minSdk = 31; targetSdk = 36; versionCode = 17; versionName = "1.1.3"
         ndk { abiFilters += "arm64-v8a" }
     }
     buildFeatures { compose = true }
@@ -40,5 +40,4 @@ dependencies {
 }
 
 tasks.withType<Test>().configureEach { maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 3)
-    if (System.getenv("EMULATOR") != null) { outputs.upToDateWhen { false }; outputs.cacheIf { false } } // the page test needs fresh data
 }

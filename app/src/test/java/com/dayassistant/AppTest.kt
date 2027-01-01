@@ -256,6 +256,7 @@ class AppTest {
     @OptIn(ExperimentalTestApi::class)
     @Config(shadows = [NoMagnifier::class])
     @Test fun textCanBeSelectedAndCopied() {
+        steadyTextMenu()
         val clip = ApplicationProvider.getApplicationContext<android.content.Context>().getSystemService(android.content.ClipboardManager::class.java); fun clipped() = clip.primaryClip?.getItemAt(0)?.text?.toString()
         val s = Screen(listOf(Task(1, "Logotask", Space.JOB, null, null, false, null), Task(2, "Bannertask", Space.JOB, null, null, false, null)), listOf(SavedMail("m1", "Asha", "a@x.com", "Subjectword", "Bodyword", now, Space.JOB, Verdict.INFO, "x", false)), talk = listOf(Said(1, false, "Answerword")))
         rule.setContent { App(s, "", now, object : Actions {}) {} }; fun tap(n: String) = rule.onNodeWithText(n).performClick()
@@ -263,6 +264,19 @@ class AppTest {
             rule.onNode(isFocused()).performKeyInput { withKeyDown(androidx.compose.ui.input.key.Key.CtrlLeft) { pressKey(androidx.compose.ui.input.key.Key.C) } }; rule.waitForIdle(); assertEquals(n, clipped()) }
         tap("Tasks"); hold("Logotask"); rule.onNodeWithText("1 selected").assertDoesNotExist(); tap("Talk"); hold("Answerword"); tap("Messages"); tap("Asha"); hold("Subjectword"); hold("Bodyword"); shot("selecttext"); clip.clearPrimaryClip(); tap("Copy message"); assertEquals("Bodyword", clipped())
         tap("Tasks"); tap("Select"); tap("Select all"); shot("pickcopy"); tap("Copy"); assertEquals(setOf("• Logotask", "• Bannertask"), clipped()!!.lines().toSet())
+    }
+
+    /** Leaving a screen while text is selected crashed the library's new menu. The older one must survive it, and its Copy must work. */
+    @Config(shadows = [NoMagnifier::class])
+    @Test fun leavingWithSelectedText() {
+        if (System.getenv("NEW_MENU") == null) steadyTextMenu(); var copy: (() -> Unit)? = null; val own = androidx.compose.runtime.mutableStateOf(false)
+        val bar = object : androidx.compose.ui.platform.TextToolbar { override val status = androidx.compose.ui.platform.TextToolbarStatus.Hidden; override fun hide() {}
+            override fun showMenu(rect: androidx.compose.ui.geometry.Rect, onCopyRequested: (() -> Unit)?, onPasteRequested: (() -> Unit)?, onCutRequested: (() -> Unit)?, onSelectAllRequested: (() -> Unit)?) { copy = onCopyRequested } }
+        val s = Screen(listOf(Task(1, "Logotask", Space.JOB, null, null, false, null)), emptyList(), talk = listOf(Said(1, false, "Answerword")))
+        rule.setContent { val real = androidx.compose.ui.platform.LocalTextToolbar.current; androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalTextToolbar provides if (own.value) bar else real) { App(s, "", now, object : Actions {}) {} } }
+        fun tap(n: String) { rule.onNodeWithText(n).performClick() }; fun hold(n: String) { rule.onNodeWithText(n).performTouchInput { longClick(centerLeft + androidx.compose.ui.geometry.Offset(20f, 0f)) }; rule.waitForIdle() }
+        repeat(12) { tap("Tasks"); hold("Logotask"); tap("Talk"); hold("Answerword") }; tap("Tasks"); own.value = true; rule.waitForIdle(); hold("Logotask"); assertNotNull("no Copy in the menu", copy); rule.runOnUiThread { copy!!() }
+        assertEquals("Logotask", ApplicationProvider.getApplicationContext<android.content.Context>().getSystemService(android.content.ClipboardManager::class.java).primaryClip?.getItemAt(0)?.text?.toString())
     }
 }
 

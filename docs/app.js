@@ -1,12 +1,11 @@
 'use strict';
 // Shows the locked copy that your main phone sends. The code never leaves this device: it only makes the place and the key.
-const HOST = /^[a-z0-9-]+\.(firebaseio\.com|[a-z0-9-]+\.firebasedatabase\.app)$/, CODE = /^[2-9A-HJ-NP-Z]{20}$/;
+const USER = /^[a-z0-9][a-z0-9-]{0,38}$/i, GIST = /^[0-9a-f]{20,40}$/, CODE = /^[2-9A-HJ-NP-Z]{20}$/;
 const SPACES = { JOB: 'Job', FREELANCE: 'Freelancing', CONTENT: 'Content', PERSONAL: 'Personal' };
 const app = document.getElementById('app'), enc = new TextEncoder(), keep = localStorage;
 let data = null, status = '', bad = false, tab = 'Today', space = null, busy = false;
 
 const tidy = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
-const cleanHost = s => s.trim().toLowerCase().replace(/^https:\/\//, '').split('/')[0];
 async function mac(code, what) {
   const k = await crypto.subtle.importKey('raw', enc.encode(code), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode('day-assistant ' + what)));
@@ -15,24 +14,32 @@ const place = async code => [...await mac(code, 'id')].map(b => b.toString(16).p
 async function unlock(text, code) {
   const b = Uint8Array.from(atob(text), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', await mac(code, 'key'), 'AES-GCM', false, ['decrypt']);
-  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: enc.encode('DAYLINK1') }, k, b.slice(12))));
+  const small = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: enc.encode('DAYLINK2') }, k, b.slice(12));
+  return new Response(new Blob([small]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 }
-const link = () => { try { const l = JSON.parse(keep.getItem('day-link')); return l && HOST.test(l.host) && CODE.test(l.code) ? l : null; } catch { return null; } };
+const link = () => { try { const l = JSON.parse(keep.getItem('day-link')); return l && USER.test(l.user) && GIST.test(l.gist) && CODE.test(l.code) ? l : null; } catch { return null; } };
 function forget() { keep.removeItem('day-link'); keep.removeItem('day-copy'); data = null; }
 
 /** Reads the newest copy. Without internet, the last saved copy stays on the screen. */
 async function load(l, first) {
-  let r, text;
-  try { r = await fetch(`https://${l.host}/s/${await place(l.code)}/v.json`, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); text = r.ok ? await r.json() : null; }
-  catch { status = first ? 'No connection. Check the internet and the database address, then try again.' : 'No internet. This is the last saved copy.'; bad = true; return false; }
-  if (!r.ok) { status = `Firebase refused (${r.status}). On your main phone, open Setup, part 9.`; bad = true; return false; }
-  if (typeof text !== 'string') {
-    if (first) status = 'Nothing was found for this code. Check the code, and on your main phone tap Send now in Setup, part 9.';
+  const o = { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }; let text = null, gone = false;
+  try {
+    const file = `day-${(await place(l.code)).slice(0, 12)}.txt`, r = await fetch(`https://gist.githubusercontent.com/${l.user}/${l.gist}/raw/${file}`, o).catch(() => null);
+    if (r && r.ok) text = await r.text();
+    else { // asked a second way, so one wrong answer never deletes the copy here
+      const a = await fetch(`https://api.github.com/gists/${l.gist}`, o);
+      if (a.ok) { const f = (await a.json()).files[file]; if (f && !f.truncated) text = f.content; } else gone = a.status === 404 && !!r && r.status === 404;
+    }
+  } catch { status = first ? 'No connection. Check the internet, then try again.' : 'No internet. This is the last saved copy.'; bad = true; return false; }
+  if (!text) {
+    if (!gone) status = 'GitHub did not answer properly. It will be tried again in a few minutes.';
+    else if (first) status = 'Nothing was found. On your main phone, open Setup, part 9, tap Show code, and use that page address and code.';
     else { forget(); status = 'This device was removed on your main phone. The saved copy here is deleted.'; }
     bad = true; return false;
   }
-  try { data = await unlock(text, l.code); } catch { status = 'The copy could not be opened with this code.'; bad = true; return false; }
-  keep.setItem('day-link', JSON.stringify(l)); keep.setItem('day-copy', text); status = ''; bad = false; return true;
+  let x; try { x = await unlock(text, l.code); } catch { status = 'This code does not open the copy. Check the code.'; bad = true; return false; }
+  status = ''; bad = false; if (!first && data && x.made < data.made) return true; // GitHub sometimes still gives an older copy for a few minutes
+  data = x; keep.setItem('day-link', JSON.stringify(l)); keep.setItem('day-copy', text); return true;
 }
 
 // ---- drawing: only text is ever inserted, never HTML ----
@@ -86,28 +93,29 @@ function draw() {
     el('div', {}, ...views[tab]()),
     el('footer', {}, el('button', { type: 'button', onclick: () => { if (confirm('Delete the saved copy and the code from this device?')) { forget(); status = 'This device forgot your data.'; bad = false; draw(); } } }, 'Forget on this device'), el('span', { className: 'soft small' }, 'Viewing only. To change something, use your main phone.')));
 }
-function drawForm(host = cleanHost(decodeURIComponent(location.hash.slice(1)))) {
-  const h = el('input', { id: 'host', value: HOST.test(host) ? host : '', autocomplete: 'off', spellcheck: false, required: true, inputMode: 'url' }), c = el('input', { id: 'code', autocomplete: 'off', spellcheck: false, required: true, placeholder: 'ABCD-EFGH-JKLM-NPQR-STUV' });
-  const say = el('p', { className: bad ? 'alert' : 'soft', role: 'status' }, status), go = el('button', { className: 'main' }, 'Link this device');
+const fromHash = () => { const m = decodeURIComponent(location.hash.slice(1)).split('/'); return USER.test(m[0]) && GIST.test(m[1] || '') ? { user: m[0], gist: m[1], code: tidy(m[2] || '') } : null; };
+function drawForm() {
+  const at = fromHash(), say = el('p', { className: bad ? 'alert' : 'soft', role: 'status' }, status), go = el('button', { className: 'main' }, 'Link this device'), c = el('input', { id: 'code', autocomplete: 'off', spellcheck: false, required: true, placeholder: 'ABCD-EFGH-JKLM-NPQR-STUV' });
   app.replaceChildren(el('h1', {}, 'Link this device'), el('p', { className: 'soft' }, 'On your main phone, open Day Assistant > Setup > part 9, and tap Link a device.'),
-    el('form', { onsubmit: async e => { e.preventDefault(); const l = { host: cleanHost(h.value), code: tidy(c.value) };
-      if (!HOST.test(l.host)) { say.textContent = 'The database address ends in firebaseio.com or firebasedatabase.app.'; say.className = 'alert'; return; }
+    at ? el('form', { onsubmit: async e => { e.preventDefault(); const l = { ...at, code: tidy(c.value) };
       if (!CODE.test(l.code)) { say.textContent = 'The code has 20 letters and numbers. It never has 0, 1, I or O.'; say.className = 'alert'; return; }
       go.disabled = true; say.textContent = 'Checking...'; say.className = 'soft'; if (await load(l, true)) { history.replaceState(null, '', location.pathname); draw(); } else { go.disabled = false; say.textContent = status; say.className = 'alert'; } } },
-      el('label', {}, 'Database address', h), el('label', {}, 'Code', c), go, say), el('p', { className: 'soft small' }, 'Use only your own devices. Anyone who can open this browser can see the data.'));
+      el('label', {}, 'Code', c), go, say)
+      : el('div', {}, el('p', {}, 'Phone or tablet: scan the code shown there. Computer: tap Send page address there, and open that address here.'), say),
+    el('p', { className: 'soft small' }, 'Use only your own devices. Anyone who can open this browser can see the data.'));
 }
 async function refresh() { const l = link(); if (!l || busy) return; busy = true; draw(); await load(l, false); busy = false; draw(); }
 async function start() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  const m = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (m.length === 2 && HOST.test(m[0]) && CODE.test(tidy(m[1]))) { // scanned: the code leaves the address bar at once
-    history.replaceState(null, '', location.pathname); app.replaceChildren(el('p', {}, 'Linking...')); const old = link();
-    if (await load({ host: m[0], code: tidy(m[1]) }, true) || !old) { draw(); return; }
+  const m = fromHash();
+  if (m && CODE.test(m.code)) { // scanned: the code leaves the address bar at once
+    history.replaceState(null, '', location.pathname + '#' + m.user + '/' + m.gist); app.replaceChildren(el('p', {}, 'Linking...')); const old = link();
+    const won = await load(m, true); if (won) history.replaceState(null, '', location.pathname); if (won || !old) { draw(); return; }
   } else if (location.hash && !link()) { draw(); return; }
   const l = link(); if (!l) { draw(); return; }
   try { data = await unlock(keep.getItem('day-copy'), l.code); } catch { data = null; }
   if (data) draw(); await refresh();
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-setInterval(() => { if (!document.hidden) refresh(); }, 120e3);
+setInterval(() => { if (!document.hidden) refresh(); }, 300e3);
 start();

@@ -1,4 +1,4 @@
-# Day Assistant (v1.1.2)
+# Day Assistant (v1.1.3)
 Free, private assistant for one Android phone. Reads Gmail (read only), new WhatsApp notifications and the phone calendar, finds work, plans the day, reminds.
 
     Gmail (IMAP) + WhatsApp notifications + open WhatsApp chat -> free AI on the phone -> fixed safety rules
@@ -13,7 +13,7 @@ Free, private assistant for one Android phone. Reads Gmail (read only), new What
 | # | Item | Status |
 |---|---|---|
 | 1 | Free AI tested on 67 invented messages and 22 invented chats | Done (Verified) |
-| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 82 automated tests) |
+| 2 | Safety rules, dates, planner, database, screens, mail reading | Done (Verified by 83 automated tests) |
 | 3 | On the real phone | Gmail login, mail reading and sorting confirmed by screenshot (v0.9). Speed, calendar, reminders, voice: Needs Verification |
 | 4 | Checked against about 50 real mails | In Progress: adverts and wrong dates found and fixed in v0.9.1 and v0.9.2, not yet confirmed |
 | 5 | WhatsApp notifications and open-chat reading | Working on the real phone. Android turns chat reading off after an app update |
@@ -27,7 +27,7 @@ Free, private assistant for one Android phone. Reads Gmail (read only), new What
 | 12b | Locked backup, restore, undo, daily copy | Built (v1.0), automated tests pass; Needs Verification on the phone |
 | 12e | Undo for No, Yes and Done; Recently closed list; select several tasks or questions | Built (v1.0.1), automated tests pass; Needs Verification on the phone |
 | 12c | Regular jobs, hand-over to other AI apps | Pending |
-| 12d | See your work on other devices (v1.1) | Built; tested against the Firebase emulator and in a browser. Needs Verification with a real Firebase project and phone |
+| 12d | See your work on other devices, through your own GitHub account (v1.1.3) | Built; tested against a pretend GitHub and in a browser. Needs Verification with a real GitHub key and phone |
 | 12f | Add and finish tasks from other devices (v1.2) | Pending |
 | 13 | Rule 11 tracking: Google Sheet and Google Doc | Done (kept privately, not in this repository) |
 
@@ -61,12 +61,13 @@ Not inside: Gmail password, AI file. A lost recovery code cannot be replaced. Th
 
 ## Other devices
 ```text
-Main phone -> locks a copy for each device with that device's own code (AES-256-GCM) -> your own Firebase Realtime Database
-Other device -> docs/ page (GitHub Pages) -> code gives the place and the key -> opens the copy in the browser, also offline
-Remove -> online copy and its place are deleted -> the device deletes its saved copy the next time it is online
+Main phone -> compresses and locks a copy for each device with that device's own code (AES-256-GCM) -> one hidden GitHub gist per device
+Other device -> docs/ page (GitHub Pages) -> address gives the gist, code gives the key -> opens the copy in the browser, also offline
+Remove -> the gist and its old versions are deleted -> the device deletes its saved copy the next time it is online
 ```
 Shared: tasks, plan with calendar events, clients, invoices, content, memory. Never shared: mails, chats, passwords.
-The app makes the database rules (`Link.rules`) and refuses a database that is open to strangers.
+The phone holds a GitHub key that can only touch gists; the app refuses a key that can do more. Other devices hold no key and are viewing only.
+A hidden gist can be read by anyone who has its address, so the lock protects it. GitHub can see when a copy changes, not what is in it.
 Page: repository Settings > Pages > Deploy from a branch > `main`, `/docs`. On a free GitHub account this needs a public repository.
 Page test: `node tools/page-test.js` (see its first line).
 

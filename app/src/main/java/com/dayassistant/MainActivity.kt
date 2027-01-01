@@ -53,10 +53,14 @@ enum class Many { DONE, DROP, MOVE, YES, NO }
 interface Actions { fun done(t: Task) {}; fun yes(t: Task) {}; fun move(m: SavedMail, s: Space) {}; fun add(title: String, s: Space) {}; fun update() {}; fun command(said: String) {}; fun listen() {}; fun stopListening() {}; fun forget(f: Fact) {}; fun pick(s: Space?) {}; fun moveFact(f: Fact, s: Space) {}
     fun no(t: Task) { done(t) }; fun unyes(t: Task) {}; fun drop(t: Task) {}; fun place(t: Task, s: Space) {}; fun many(kind: Many, l: List<Task>, s: Space? = null) {}; fun undone(t: Task) {}; fun took(t: Task, minutes: Int) {}; fun paid(i: Invoice, yes: Boolean) {}; fun dropInvoice(i: Invoice) {}; fun dropClient(x: Client) {}; fun stage(p: Post, s: Stage) {}; fun dropPost(p: Post) {}; fun share(text: String) {} }
 
+/** The library's new text menu (Compose 1.10.0) can crash when you leave a screen with text still selected, so the older menu is used. Must run before the first screen is drawn. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+fun steadyTextMenu() { androidx.compose.foundation.ComposeFoundationFlags.isNewContextMenuEnabled = false }
+
 class MainActivity : ComponentActivity() {
     private val shared = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState); steadyTextMenu()
         enableEdgeToEdge(); Looks.load(this); Spaces.load(this); Voice.load(this)
         kotlin.concurrent.thread { runCatching { if (Store(applicationContext).use { it.recheck() } > 0) Sync.changed.value++ } }
         BriefWorker.schedule(this); if (savedInstanceState == null) wanted(intent)

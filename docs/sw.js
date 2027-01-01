@@ -1,5 +1,5 @@
 // Keeps the page itself, so it opens without internet. Your data is never stored here.
-const NAME = 'day-1', FILES = ['./', 'app.js', 'style.css', 'manifest.json', 'icon.svg'];
+const NAME = 'day-2', FILES = ['./', 'app.js', 'style.css', 'manifest.json', 'icon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('day-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
