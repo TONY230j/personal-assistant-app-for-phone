@@ -22,17 +22,18 @@ function forget() { keep.removeItem('day-link'); keep.removeItem('day-copy'); da
 
 /** Reads the newest copy. Without internet, the last saved copy stays on the screen. */
 async function load(l, first) {
-  const o = { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }; let text = null, gone = false;
+  const o = { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }; let text = null, gone = false, other = false;
   try {
     const file = `day-${(await place(l.code)).slice(0, 12)}.txt`, r = await fetch(`https://gist.githubusercontent.com/${l.user}/${l.gist}/raw/${file}`, o).catch(() => null);
     if (r && r.ok) text = await r.text();
     else { // asked a second way, so one wrong answer never deletes the copy here
       const a = await fetch(`https://api.github.com/gists/${l.gist}`, o);
-      if (a.ok) { const f = (await a.json()).files[file]; if (f && !f.truncated) text = f.content; } else gone = a.status === 404 && !!r && r.status === 404;
+      if (a.ok) { const f = (await a.json()).files[file]; if (f && !f.truncated) text = f.content; other = !f; } else gone = a.status === 404 && !!r && r.status === 404;
     }
   } catch { status = first ? 'No connection. Check the internet, then try again.' : 'No internet. This is the last saved copy.'; bad = true; return false; }
   if (!text) {
-    if (!gone) status = 'GitHub did not answer properly. It will be tried again in a few minutes.';
+    if (other && first) status = 'This code is not right. Check each letter on your main phone.';
+    else if (!gone) status = 'GitHub did not answer properly. It will be tried again in a few minutes.';
     else if (first) status = 'Nothing was found. On your main phone, open Setup, part 9, tap Show code, and use that page address and code.';
     else { forget(); status = 'This device was removed on your main phone. The saved copy here is deleted.'; }
     bad = true; return false;
