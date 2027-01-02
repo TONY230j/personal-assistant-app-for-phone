@@ -182,11 +182,13 @@ class Store(context: Context) : SQLiteOpenHelper(context, "assistant.db", null, 
     private fun Cursor.mailRow() = SavedMail(str("id")!!, str("sender")!!, str("address")!!, str("subject")!!, str("body")!!,
         LocalDateTime.parse(str("received")), Space.valueOf(str("space")!!), Verdict.valueOf(str("verdict")!!), str("why")!!, long("cut") == 1L, str("summary").orEmpty())
 
-    fun done(id: Long, how: String = How.DONE, now: LocalDateTime = LocalDateTime.now()) { writableDatabase.update("task", ContentValues().apply { put("done", 1); put("closed", now.toString()); put("how", how) }, "id=? AND done=0", arrayOf("$id")) }
+    fun done(id: Long, how: String = How.DONE, now: LocalDateTime = LocalDateTime.now()) { writableDatabase.execSQL("UPDATE task SET was=CASE WHEN ask=1 AND how=? THEN how ELSE was END, done=1, closed=?, how=? WHERE id=? AND done=0", arrayOf<Any>(How.LATER, now.toString(), how, id)) }
+    /** "Later" on a question: it waits under To decide. */
+    fun later(id: Long, on: Boolean) { writableDatabase.update("task", ContentValues().apply { if (on) put("how", How.LATER) else putNull("how") }, "id=? AND done=0 AND ask=1", arrayOf("$id")) }
     /** Opens a closed task again, as it was: a question comes back as a question, and its "No" is not counted. */
     fun undone(id: Long) {
-        val t = rows("SELECT * FROM task WHERE id=? AND done=1", "$id") { taskRow() }.firstOrNull() ?: return
-        writableDatabase.update("task", ContentValues().apply { put("done", 0); putNull("closed"); putNull("how"); putNull("took"); if (t.ask) put("why", How.BACK) }, "id=?", arrayOf("$id"))
+        val t = rows("SELECT * FROM task WHERE id=? AND done=1", "$id") { taskRow() }.firstOrNull() ?: return; val waited = t.ask && rows("SELECT was FROM task WHERE id=?", "$id") { str("was") }.firstOrNull() == How.LATER
+        writableDatabase.update("task", ContentValues().apply { put("done", 0); putNull("closed"); putNull("took"); if (waited) { put("how", How.LATER); putNull("was") } else { putNull("how"); if (t.ask) put("why", How.BACK) } }, "id=?", arrayOf("$id"))
         if (t.ask && (t.how == null || t.how == How.NO)) t.mailId?.let { mail(it) }?.let { writableDatabase.execSQL("UPDATE sender SET nos=MAX(0,COALESCE(nos,0)-1) WHERE address=?", arrayOf(it.address)) }
     }
     fun place(id: Long, space: Space) { writableDatabase.update("task", ContentValues().apply { put("space", space.name) }, "id=?", arrayOf("$id")) }
@@ -230,7 +232,7 @@ class Store(context: Context) : SQLiteOpenHelper(context, "assistant.db", null, 
             writableDatabase.update("task", ContentValues().apply { put("due", d.toString()); put("urgent", if (Rules.urgent(m.subject + "\n" + m.body, d, m.received)) 1 else 0) }, "id=?", arrayOf("${t.id}")); n++
         }
         for (t in tasks().filter { it.ask }) {
-            val m = t.mailId?.let { mail(it) } ?: continue; if (m.whatsApp || t.why == How.BACK) continue
+            val m = t.mailId?.let { mail(it) } ?: continue; if (m.whatsApp || t.later || t.why == How.BACK) continue
             val text = m.subject + "\n" + m.body; val auto = t.why.startsWith("Sent automatically") || t.why.startsWith("Looks unimportant") || t.why.startsWith("No clear task")
             val why = if (Rules.alert(text)) Rules.ALERT else if (auto && Rules.advert(text)) Rules.ADVERT else continue
             done(t.id, How.AUTO); n++

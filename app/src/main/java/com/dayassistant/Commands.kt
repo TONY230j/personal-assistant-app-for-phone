@@ -147,8 +147,8 @@ object Commands {
     private fun List<Task>.on(about: String?, mails: List<SavedMail>): List<Task> { val from = mails.associate { it.id to it.sender }; return filter { t -> about == null || listOf(t.title, t.space.label, from[t.mailId].orEmpty()).any { it.contains(about, true) } } }
 
     fun pending(tasks: List<Task>, mails: List<SavedMail>, about: String?, all: Boolean = false, head: Boolean = false): String {
-        val l = Planner.order(tasks).on(about, mails); val ask = tasks.filter { it.ask }.on(about, mails).size
-        val more = if (ask == 0) "" else "\n$ask more ${if (ask == 1) "needs" else "need"} your Yes or No on the Today screen."
+        val l = Planner.order(tasks).on(about, mails); val ask = tasks.filter { it.ask && !it.later }.on(about, mails).size; val wait = tasks.filter { it.later }.on(about, mails).size
+        val more = (if (ask == 0) "" else "\n$ask more ${if (ask == 1) "needs" else "need"} your Yes or No on the Today screen.") + if (wait == 0) "" else "\n$wait waiting in Tasks > To decide."
         if (l.isEmpty()) return (if (about == null) "No open tasks." else "No open tasks found for $about.") + more
         return (if (head || all) "PENDING (${l.size})\n" else "") + lines(l, mails, all, "Tasks") { it.due?.let { d -> ", due ${d.format(dueDay)}" } ?: "" } + more
     }

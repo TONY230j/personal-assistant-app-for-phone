@@ -97,14 +97,14 @@ class BriefWorker(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
         }
 
         fun briefText(tasks: List<Task>, now: LocalDateTime, synced: Boolean, invoices: List<Invoice> = emptyList(), posts: List<Post> = emptyList(), tomorrow: List<String> = emptyList()): Pair<String, String> {
-            val open = Planner.order(tasks); val ask = tasks.count { it.ask }
+            val open = Planner.order(tasks); val ask = tasks.count { it.ask && !it.later }; val wait = tasks.count { it.later }
             val today = open.filter { it.urgent || (it.due != null && it.due.toLocalDate() <= now.toLocalDate()) }
             val title = if (today.isEmpty()) "Nothing due today" else "${today.size} due or urgent today"
             val body = (today.ifEmpty { open }.take(6).groupBy { it.space }.toSortedMap().map { (sp, l) -> "${sp.label}: " + l.joinToString("; ") { it.title } } +
                 invoices.filter { it.paid == null && it.due != null && it.due <= now.toLocalDate() }.sortedBy { it.due }.take(4).map { "Freelancing: " + Money.line(it, now.toLocalDate()) } +
                 posts.filter { it.stage != Stage.POSTED && it.date != null && it.date <= now.toLocalDate() }.take(3).map { "Content: post \"${it.title}\" (${it.stage.label})" } +
                 (if (tomorrow.isEmpty()) emptyList() else listOf("Tomorrow: " + tomorrow.take(4).joinToString("; "))) +
-                listOfNotNull(if (ask > 0) "$ask need your yes or no" else null, if (!synced) "Messages could not be fully updated, so this list may be old." else null))
+                listOfNotNull(if (ask > 0) "$ask need your yes or no" else null, if (wait > 0) "$wait waiting in Tasks > To decide" else null, if (!synced) "Messages could not be fully updated, so this list may be old." else null))
             return title to body.joinToString("\n").ifEmpty { "No open tasks." }
         }
 

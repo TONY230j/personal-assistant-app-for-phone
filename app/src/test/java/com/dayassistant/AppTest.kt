@@ -278,6 +278,26 @@ class AppTest {
         repeat(12) { tap("Tasks"); hold("Logotask"); tap("Talk"); hold("Answerword") }; tap("Tasks"); own.value = true; rule.waitForIdle(); hold("Logotask"); assertNotNull("no Copy in the menu", copy); rule.runOnUiThread { copy!!() }
         assertEquals("Logotask", ApplicationProvider.getApplicationContext<android.content.Context>().getSystemService(android.content.ClipboardManager::class.java).primaryClip?.getItemAt(0)?.text?.toString())
     }
+
+    @Test fun questionsCanWait() {
+        val c = ApplicationProvider.getApplicationContext<android.content.Context>(); c.deleteDatabase("assistant.db"); val db = Store(c); val at = LocalDateTime.of(2027, 1, 2, 10, 0)
+        fun ask(i: String, body: String) = db.save(Incoming(i, "Jobs", "jobs@x.io", "Hello", body, at, true), Decision(Verdict.ASK, Space.JOB, "See $i", null, at.plusHours(3), true, "Sent automatically to many people."))
+        ask("a", "Flat 50% off, offer ends today"); ask("b", "Flat 50% off, offer ends today"); fun t(i: String) = db.tasks().single { it.title == "See $i" }
+        db.later(t("a").id, true); assertTrue(t("a").later); assertEquals("only the one not kept is closed as an advert", 1, db.recheck()); assertEquals(listOf("See a"), db.tasks().map { it.title })
+        assertTrue(Planner.order(db.tasks()).isEmpty()); assertTrue(Commands.pending(db.tasks(), db.mails(), null).endsWith("1 waiting in Tasks > To decide.")); assertFalse(Commands.pending(db.tasks(), db.mails(), null).contains("Yes or No")); val b = BriefWorker.briefText(db.tasks(), at, true); assertEquals("Nothing due today", b.first); assertTrue(b.second, b.second.contains("1 waiting") && !b.second.contains("yes or no"))
+        db.no(t("a")); assertEquals(1, db.refused("jobs@x.io")); val id = db.closed(LocalDateTime.now())[0].id; db.undone(id); assertTrue("comes back as waiting", t("a").later); assertEquals("Sent automatically to many people.", t("a").why); assertEquals(0, db.refused("jobs@x.io"))
+        db.done(t("a").id, How.DROPPED); assertEquals("Delete teaches nothing", 0, db.refused("jobs@x.io")); db.undone(id); assertTrue(t("a").later)
+        db.confirm(t("a")); assertFalse(t("a").later); assertEquals(1, Planner.order(db.tasks()).size); db.later(id, true); assertEquals("a real task cannot be put aside", 1, Planner.order(db.tasks()).size); db.unconfirm(t("a")); assertTrue(t("a").later); db.later(id, false); assertTrue(t("a").ask && !t("a").later); db.no(t("a")); db.undone(id); assertFalse(t("a").later); db.close()
+    }
+    @Test fun toDecideScreen() {
+        val log = ArrayList<String>(); val all = androidx.compose.runtime.mutableStateOf(Screen(listOf(Task(1, "View job details and connect", Space.JOB, null, null, false, "m", false, true, "Sent automatically to many people."), Task(2, "Second", Space.JOB, null, null, false, "m", false, true, "x")), listOf(SavedMail("m", "Jobs", "j@x.io", "Sub", "Body", now, Space.JOB, Verdict.ASK, "x", false))))
+        fun put(id: Long, f: (Task) -> Task) { all.value = all.value.copy(tasks = all.value.tasks.map { if (it.id == id) f(it) else it }) }
+        rule.setContent { App(all.value, "", now, object : Actions { override fun later(t: Task, on: Boolean) { log += "later $on"; put(t.id) { it.copy(how = if (on) How.LATER else null) } }; override fun drop(t: Task) { log += "drop ${t.id}" }; override fun no(t: Task) { log += "no ${t.id}" }; override fun yes(t: Task) { log += "yes ${t.id}" }; override fun undone(t: Task) { log += "undone ${t.id}" } }, look = Look.DARK) {} }
+        fun tap(n: String) { rule.onNodeWithText(n).performClick(); rule.waitForIdle() }; shot("later"); rule.onAllNodesWithText("Later")[0].performClick(); rule.waitForIdle(); rule.onNodeWithText("View job details and connect").assertDoesNotExist(); tap("Undo"); rule.onNodeWithText("View job details and connect").assertExists()
+        rule.onAllNodesWithText("Later")[0].performClick(); tap("To decide (1)"); rule.onNodeWithText("View job details and connect").assertExists(); rule.onNodeWithText("Second").assertDoesNotExist(); shot("decide"); tap("See message"); tap("Back"); rule.onNodeWithText("To decide (1)").assertExists(); rule.onNodeWithText("Go ahead").assertExists()
+        tap("Delete"); tap("Undo"); tap("No"); tap("Undo"); tap("Go ahead"); assertEquals(listOf("later true", "later false", "later true", "drop 1", "undone 1", "no 1", "undone 1", "yes 1"), log)
+        tap("Today"); tap("Later"); rule.onNodeWithText("Is this work for you?").assertDoesNotExist(); rule.onNodeWithText("To decide (2)").assertExists(); tap("Tasks"); rule.onNodeWithText("Open (0)").assertExists(); rule.onNodeWithText("No open tasks here.").assertExists()
+    }
 }
 
 /** The simulated phone cannot draw Android's text magnifier. */
